@@ -16,58 +16,16 @@ Si varias piezas ejecutan el mismo gesto, usa los mismos keyframes. Calcula el d
 
 ## Plantilla de gesto y resultado
 
-Adapta este componente cuando una entrada produzca un cambio discreto. El CSS base muestra el resultado para movimiento reducido. El ciclo de `4s` deja un segundo de reposo, pulsa la tecla entre el `25%` y el `31%`, revela el resultado desde el `31%` y lo mantiene hasta el `88%`. Sustituye el ejemplo por el atajo y el resultado de la sección.
+Copia [ShortcutDemo.astro](../assets/ShortcutDemo.astro) en `src/components/` si basta con una tecla y un resultado. Reutiliza la misma copia con distintos textos. Para una secuencia con varios gestos, adapta el marcado y los keyframes a los pasos del artículo. El ciclo de la plantilla dura `4s`. La tecla empieza a bajar en el `25%`, llega al fondo en el `31%` y desde ahí aparece el resultado, que se mantiene hasta el `88%`.
 
-```astro
-<figure class="shortcut-demo">
-	<div class="stage" aria-hidden="true">
-		<kbd class="key">Enter</kbd>
-		<span class="arrow">→</span>
-		<span class="result">Proyecto abierto</span>
-	</div>
-	<figcaption>Enter abre el proyecto seleccionado.</figcaption>
-</figure>
+```mdx
+import ShortcutDemo from '../../components/ShortcutDemo.astro';
 
-<style>
-	.shortcut-demo { --cycle: 4s; margin: 2rem 0; max-width: 48rem; }
-	.stage {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-		place-items: center;
-		gap: 0.5rem;
-		min-height: 10rem;
-	}
-	.stage .key {
-		padding: 0.65rem;
-		border: 1px solid var(--color-line);
-		border-radius: 0.25rem;
-		background: var(--color-paper);
-		box-shadow: 0 3px 0 var(--color-line);
-		font: 0.8rem / 1 var(--font-mono);
-	}
-	.arrow { color: var(--color-muted); }
-	.result {
-		padding: 0.65rem;
-		background: var(--color-focus);
-		color: light-dark(#fff, #08071d);
-		font-size: 0.8rem;
-		text-align: center;
-	}
-	figcaption { margin-top: 0.65rem; color: var(--color-muted); font-size: 0.7rem; line-height: 1.6; }
-
-	@media (prefers-reduced-motion: no-preference) {
-		.key { animation: press var(--cycle) ease infinite; }
-		.result { animation: reveal var(--cycle) ease infinite; }
-	}
-	@keyframes press {
-		0%, 25%, 46%, 100% { transform: translateY(0); box-shadow: 0 3px 0 var(--color-line); background: var(--color-paper); color: var(--color-ink); }
-		31%, 40% { transform: translateY(3px); box-shadow: none; background: var(--color-focus); color: light-dark(#fff, #08071d); }
-	}
-	@keyframes reveal {
-		0%, 31%, 100% { transform: translateY(0.35rem); opacity: 0; }
-		41%, 88% { transform: translateY(0); opacity: 1; }
-	}
-</style>
+<ShortcutDemo
+  keyLabel="Enter"
+  resultLabel="Proyecto abierto"
+  caption="Enter abre el proyecto seleccionado."
+/>
 ```
 
 ## Inspecciona un fotograma
