@@ -1,6 +1,6 @@
 import { SITE_DESCRIPTION } from './consts';
 
-export const languageNames = { es: 'Español', eu: 'Euskara' } as const;
+export const languageNames = { es: 'Español', eu: 'Euskera' } as const;
 export type Locale = keyof typeof languageNames;
 
 export function getLocale(currentLocale?: string): Locale {

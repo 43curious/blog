@@ -15,18 +15,22 @@ const otherLocale = locale === 'eu' ? 'es' : 'eu';
 
 <footer class="w-full shrink-0 border-t border-line pt-6 font-sans text-xs uppercase tracking-[0.1em] text-muted md:w-[200px] md:basis-[200px]" aria-label={footer.label}>
 	<div class="flex flex-col gap-3">
-		<select
-			class="min-h-9 w-full max-w-[200px] cursor-pointer border border-line bg-paper px-2 font-mono text-xs text-ink normal-case tracking-normal"
-			aria-label={footer.language}
-			data-language-select
-			hidden
-		>
-			{languages.map((language) => (
-				<option lang={language} value={languagePaths[language]} selected={language === locale}>
-					{languageNames[language]}
-				</option>
-			))}
-		</select>
+		<div class="relative w-full max-w-[200px]" data-language-picker hidden>
+			<select
+				class="block h-7 w-full cursor-pointer appearance-none border border-line bg-paper px-6 text-center font-mono text-xs text-ink tracking-normal [text-align-last:center]"
+				aria-label={footer.language}
+			>
+				{languages.map((language) => (
+					<option lang={language} value={languagePaths[language]} selected={language === locale}>
+						{languageNames[language].toUpperCase()}
+					</option>
+				))}
+			</select>
+			<span
+				class="pointer-events-none absolute top-1/2 right-3 size-1.5 -translate-y-3/4 rotate-45 border-r border-b border-ink"
+				aria-hidden="true"
+			></span>
+		</div>
 		<noscript>
 			<a class="font-mono underline" href={languagePaths[otherLocale]} hreflang={otherLocale} lang={otherLocale}>
 				{languageNames[otherLocale]}
@@ -94,15 +98,16 @@ const otherLocale = locale === 'eu' ? 'es' : 'eu';
 </footer>
 
 <script>
-	const languageSelect = document.querySelector<HTMLSelectElement>('[data-language-select]');
-	if (languageSelect) {
+	const languagePicker = document.querySelector<HTMLElement>('[data-language-picker]');
+	const languageSelect = languagePicker?.querySelector('select');
+	if (languagePicker && languageSelect) {
 		const currentPath = languageSelect.querySelector<HTMLOptionElement>('option[selected]')?.value;
 		languageSelect.addEventListener('change', () => window.location.assign(languageSelect.value));
 		window.addEventListener('pageshow', () => {
 			// Restore the page's language when the browser restores the previous document.
 			if (currentPath) languageSelect.value = currentPath;
 		});
-		languageSelect.hidden = false;
+		languagePicker.hidden = false;
 	}
 
 	const themeToggle = document.querySelector('[data-theme-toggle]');
