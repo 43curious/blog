@@ -10,4 +10,4 @@ You'll find three main areas:
 - **Resources:** a collection of useful tools and references for sound, film, typography, color, design, and motion.
 - **Projects:** tools and experiments such as TaldeBOT, WaveSearch, Iko-Connect, and tresna.
 
-The site is written in Spanish, for students, audiovisual creatives, and anyone curious about the overlap between teaching, design, and technology.
+The site is for students, audiovisual creatives, and anyone curious about the overlap between teaching, design, and technology. The interface is available in Spanish and Basque, and the articles are written in Spanish.

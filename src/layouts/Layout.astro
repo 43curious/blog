@@ -1,26 +1,40 @@
 ---
+import { getRelativeLocaleUrl } from 'astro:i18n';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import { SITE_DESCRIPTION } from '../consts';
+import { getLocale, ui } from '../i18n';
 
 interface Props {
 	title: string;
 	description?: string;
 	class?: string;
+	isArticle?: boolean;
 }
 
-const { title, description = SITE_DESCRIPTION, class: className = '' } = Astro.props;
+const locale = getLocale(Astro.currentLocale);
+const { title, description = ui[locale].siteDescription, class: className = '', isArticle = false } = Astro.props;
+const path = Astro.url.pathname.replace(/^\/eu(?=\/|$)/, '');
+const languagePaths = {
+	es: getRelativeLocaleUrl('es', path),
+	eu: getRelativeLocaleUrl('eu', path),
+};
+const canonicalURL = new URL(languagePaths[isArticle ? 'es' : locale], Astro.site);
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={locale}>
 	<head>
-		<BaseHead title={title} description={description} />
+		<BaseHead
+			title={title}
+			description={description}
+			canonicalURL={canonicalURL}
+			alternatePaths={isArticle ? undefined : languagePaths}
+		/>
 	</head>
 	<body class="flex min-h-dvh flex-col bg-paper">
 		<div class="mx-4 mt-4 flex w-auto flex-1 flex-col gap-6 md:mx-8 md:mt-20 md:flex-row md:gap-0 lg:mx-20 lg:mt-20">
-			<Header />
+			<Header languagePaths={languagePaths} />
 			<main class:list={['min-w-0 flex-1 md:w-[calc(100%_-_200px)] md:flex-none', className]}>
 				<slot />
 			</main>

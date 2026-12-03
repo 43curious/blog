@@ -1,40 +1,50 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+import { type CollectionEntry, render } from 'astro:content';
+import { getPostSummary } from '../blog';
 import ContentGrid from '../components/ContentGrid.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import PageHeader from '../components/PageHeader.astro';
+import { getLocale, ui } from '../i18n';
 import Layout from './Layout.astro';
 
-interface Heading {
-	depth: number;
-	slug: string;
-	text: string;
+interface Props {
+	post: CollectionEntry<'blog'>;
 }
 
-type Props = CollectionEntry<'blog'>['data'] & { headings?: Heading[] };
-
-const { title, description, pubDate, updatedDate, headings = [] } = Astro.props;
+const { post } = Astro.props;
+const locale = getLocale(Astro.currentLocale);
+const copy = ui[locale].post;
+const { pubDate, updatedDate } = post.data;
+const summary = getPostSummary(post, locale);
+const { Content, headings } = await render(post);
 ---
 
-<Layout title={title} description={description}>
+<Layout title={summary.title} description={summary.description} isArticle>
 	<ContentGrid>
 		<article class="min-w-0">
-			<PageHeader title={title} description={description}>
+			<PageHeader {...summary}>
 				<Fragment slot="eyebrow">
 					<FormattedDate date={pubDate} />
-					{updatedDate && <span> · Actualizado <FormattedDate date={updatedDate} /></span>}
+					{updatedDate && <span> · {copy.updated} <FormattedDate date={updatedDate} /></span>}
 				</Fragment>
 			</PageHeader>
 
-			<div class="prose">
-				<slot />
+			{copy.spanishBodyNotice && <p class="mb-6 text-sm text-muted">{copy.spanishBodyNotice}</p>}
+			<div
+				class="prose"
+				lang="es"
+				data-copy-label={copy.copy}
+				data-copied-label={copy.copied}
+				data-copy-code-label={copy.copyCode}
+			>
+				<Content />
 			</div>
 		</article>
 
 		{headings.length > 0 && (
-			<aside slot="aside" class="self-start lg:sticky lg:top-20" aria-label="Tabla de contenidos">
+			<aside slot="aside" class="self-start lg:sticky lg:top-20" aria-label={copy.contents}>
 				<nav>
-					<ol>
+					<ol lang="es">
 						{headings.map((heading) => (
 							<li class:list={[{ 'pl-3': heading.depth > 2 }, 'mb-2 last:mb-0']}>
 								<a href={`#${heading.slug}`} class="block text-sm leading-5 text-muted transition-colors hover:text-ink">
@@ -49,27 +59,31 @@ const { title, description, pubDate, updatedDate, headings = [] } = Astro.props;
 	</ContentGrid>
 
 	<script>
-		const codeBlocks = document.querySelectorAll('.prose pre');
+		const prose = document.querySelector<HTMLElement>('.prose[data-copy-label]');
 
-		codeBlocks.forEach((pre) => {
-			const code = pre.querySelector('code');
-			if (!code || pre.querySelector('.copy-code-button')) return;
+		if (prose) {
+			const { copyLabel = '', copiedLabel = '', copyCodeLabel = '' } = prose.dataset;
+			prose.querySelectorAll('pre').forEach((pre) => {
+				const code = pre.querySelector('code');
+				if (!code || pre.querySelector('.copy-code-button')) return;
 
-			const button = document.createElement('button');
-			button.type = 'button';
-			button.className = 'copy-code-button';
-			button.textContent = 'Copy';
-			button.setAttribute('aria-label', 'Copy code block');
+				const button = document.createElement('button');
+				button.type = 'button';
+				button.className = 'copy-code-button';
+				button.lang = document.documentElement.lang;
+				button.textContent = copyLabel;
+				button.setAttribute('aria-label', copyCodeLabel);
 
-			button.addEventListener('click', async () => {
-				await navigator.clipboard.writeText(code.textContent || '');
-				button.textContent = 'Copied';
-				window.setTimeout(() => {
-					button.textContent = 'Copy';
-				}, 1200);
+				button.addEventListener('click', async () => {
+					await navigator.clipboard.writeText(code.textContent || '');
+					button.textContent = copiedLabel;
+					window.setTimeout(() => {
+						button.textContent = copyLabel;
+					}, 1200);
+				});
+
+				pre.append(button);
 			});
-
-			pre.append(button);
-		});
+		}
 	</script>
 </Layout>

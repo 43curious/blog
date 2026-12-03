@@ -1,12 +1,14 @@
 ---
 interface Props {
 	title: string;
+	titleLang?: string;
 	description?: string;
+	descriptionLang?: string;
 	eyebrow?: string;
 	titleSize?: 'default' | 'small';
 }
 
-const { title, description, eyebrow, titleSize = 'default' } = Astro.props;
+const { title, titleLang, description, descriptionLang, eyebrow, titleSize = 'default' } = Astro.props;
 const hasEyebrow = Astro.slots.has('eyebrow');
 ---
 
@@ -16,12 +18,12 @@ const hasEyebrow = Astro.slots.has('eyebrow');
 			{hasEyebrow ? <slot name="eyebrow" /> : eyebrow}
 		</p>
 	)}
-	<h1 class:list={[
+	<h1 lang={titleLang} class:list={[
 		"font-[-apple-system,BlinkMacSystemFont,'SF_Pro_Display','SF_Pro_Text','Helvetica_Neue',Arial,sans-serif] font-bold leading-none tracking-normal text-ink",
 		titleSize === 'small' ? 'text-xl md:text-4xl' : 'text-2xl md:text-5xl',
 		{ 'mt-4': hasEyebrow || eyebrow },
 	]}>
 		{title}
 	</h1>
-	{description && <p class="mt-2 max-w-[58ch] text-xl leading-8 text-muted md:text-2xl md:leading-9">{description}</p>}
+	{description && <p lang={descriptionLang} class="mt-2 max-w-[58ch] text-xl leading-8 text-muted md:text-2xl md:leading-9">{description}</p>}
 </header>

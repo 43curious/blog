@@ -1,0 +1,15 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getBlogStaticPaths } from '../../../blog';
+import BlogPost from '../../../layouts/BlogPost.astro';
+
+export const getStaticPaths = getBlogStaticPaths;
+
+interface Props {
+	post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+---
+
+<BlogPost post={post} />

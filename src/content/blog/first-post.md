@@ -1,6 +1,9 @@
 ---
 title: 'Gestión de Color'
 description: ''
+translations:
+  eu:
+    title: 'Kolorearen kudeaketa'
 pubDate: 'Jul 08 2022'
 articleType: 'guides'
 heroImage: '../../assets/blog-placeholder-3.jpg'

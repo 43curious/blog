@@ -5,33 +5,31 @@ import ContentGrid from '../components/ContentGrid.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Layout from '../layouts/Layout.astro';
 import { SITE_TITLE } from '../consts';
+import { getLocale, ui } from '../i18n';
 
+const { home, clear } = ui[getLocale(Astro.currentLocale)];
 const posts = (await getCollection('blog')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 const articleTypes = [...new Set(posts.map((post) => post.data.articleType))];
-const articleTypeLabels: Record<string, string> = {
-	guides: 'Guías',
-	interests: 'Intereses',
-};
-const articleTypeStyles: Record<string, string> = {
+const articleTypeStyles = {
 	guides: 'text-[#4137ff] hover:bg-[#4137ff] data-[active=true]:bg-[#4137ff]',
 	interests: 'text-[#d9480f] hover:bg-[#d9480f] data-[active=true]:bg-[#d9480f]',
 };
 ---
 
-<Layout title={SITE_TITLE} description="Notas y recursos para trabajo audiovisual.">
+<Layout title={SITE_TITLE} description={home.description}>
 	<ContentGrid>
 		<PageHeader
 			eyebrow="Blog"
 			title={SITE_TITLE}
 			titleSize="small"
-			description="Pruebo herramientas, ordeno referencias y escribo lo que vuelve el proceso creativo más claro, rápido y útil."
+			description={home.intro}
 		/>
 
-		<section aria-label="Artículos del blog" data-article-library>
+		<section aria-label={home.articles} data-article-library>
 			<div class="flex flex-col justify-between gap-3 md:flex-row md:items-start md:justify-between md:gap-6">
-				<div class="-mx-1 flex snap-x snap-proximity flex-nowrap gap-x-5 gap-y-2 overflow-x-auto overscroll-x-contain px-1 pb-1 [scrollbar-width:none] [-webkit-overflow-scrolling:touch] [&::-webkit-scrollbar]:hidden md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0" aria-label="Filtrar artículos">
+				<div class="-mx-1 flex snap-x snap-proximity flex-nowrap gap-x-5 gap-y-2 overflow-x-auto overscroll-x-contain px-1 pb-1 [scrollbar-width:none] [-webkit-overflow-scrolling:touch] [&::-webkit-scrollbar]:hidden md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0" aria-label={home.filter}>
 					{articleTypes.map((articleType) => (
 						<button
 							type="button"
@@ -42,12 +40,12 @@ const articleTypeStyles: Record<string, string> = {
 							data-article-filter={articleType}
 							aria-pressed="false"
 						>
-							{articleTypeLabels[articleType] ?? articleType}
+							{home.articleTypes[articleType]}
 						</button>
 					))}
 				</div>
 				<button type="button" class="shrink-0 self-start text-xs font-medium uppercase tracking-[0.12em] text-muted transition-colors hover:text-ink" data-clear-article-filters>
-					Limpiar
+					{clear}
 				</button>
 			</div>
 			<ArticleList posts={posts} />

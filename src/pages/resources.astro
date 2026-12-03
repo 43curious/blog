@@ -3,11 +3,11 @@ import ContentGrid from '../components/ContentGrid.astro';
 import PageHeader from '../components/PageHeader.astro';
 import ResourceLibrary from '../components/ResourceLibrary.astro';
 import Layout from '../layouts/Layout.astro';
+import { getLocale, ui } from '../i18n';
 
-const title = 'Recursos audiovisuales';
-const description = 'Una lista extensa para ayudarte en tus necesidades audiovisuales';
+const { navigation, resources } = ui[getLocale(Astro.currentLocale)];
 
-export const RESOURCES = [
+const RESOURCES = [
 	// Utilidades
 	{ name: 'Coolors', url: 'https://coolors.co/', star: true, category: 'utilidades' },
 	{ name: 'Cobalt Tools', url: 'https://cobalt.meowing.de/', category: 'utilidades' },
@@ -94,9 +94,9 @@ export const RESOURCES = [
 ];
 ---
 
-<Layout title={title} description={description}>
+<Layout title={resources.title} description={resources.description}>
 	<ContentGrid>
-		<PageHeader eyebrow="Biblioteca" title="Recursos" description={description} />
+		<PageHeader eyebrow={resources.eyebrow} title={navigation.resources} description={resources.description} />
 		<ResourceLibrary resources={RESOURCES} />
 	</ContentGrid>
 </Layout>

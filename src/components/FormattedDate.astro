@@ -1,16 +1,19 @@
 ---
+import { getLocale } from '../i18n';
+
 interface Props {
 	date: Date;
+	class?: string;
 }
 
-const { date } = Astro.props;
+const { date, class: className } = Astro.props;
+const locale = getLocale(Astro.currentLocale);
+const label = date.toLocaleDateString(locale, {
+	year: 'numeric',
+	month: 'short',
+	day: 'numeric',
+	timeZone: 'UTC',
+});
 ---
 
-<time dateTime={date?.toISOString()}>
-  {date ? date.toLocaleDateString('es-ES', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-    timeZone: 'UTC' // Fixes server vs client time zone shifts
-  }) : ''}
-</time>
+<time datetime={date.toISOString()} class={className}>{label}</time>

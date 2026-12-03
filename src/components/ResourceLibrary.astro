@@ -1,4 +1,6 @@
 ---
+import { getLocale, ui } from '../i18n';
+
 interface Resource {
 	name: string;
 	url: string;
@@ -12,17 +14,8 @@ interface Props {
 
 const { resources } = Astro.props;
 const categories = [...new Set(resources.map((resource) => resource.category))];
-const categoryLabels: Record<string, string> = {
-	utilidades: 'Utilidades',
-	musica: 'Música',
-	frames: 'Frames',
-	tipografias: 'Tipografías',
-	color: 'Color',
-	stock: 'Stock',
-	diseno: 'Diseño',
-	motion: 'Motion',
-	youtube: 'YouTube',
-};
+const { resources: copy, clear } = ui[getLocale(Astro.currentLocale)];
+const categoryLabels: Record<string, string> = copy.categories;
 const categoryStyles: Record<string, { filter: string; text: string }> = {
 	utilidades: {
 		filter: 'text-[#8f2cff] hover:bg-[#8f2cff] data-[active=true]:bg-[#8f2cff]',
@@ -65,7 +58,7 @@ const categoryStyles: Record<string, { filter: string; text: string }> = {
 
 <section data-resource-library>
 	<div class="flex flex-col items-stretch gap-3 md:flex-row md:items-start md:justify-between md:gap-6">
-		<div class="-mx-1 flex snap-x snap-proximity flex-nowrap gap-x-5 gap-y-2 overflow-x-auto overscroll-x-contain px-1 pb-1 [scrollbar-width:none] [-webkit-overflow-scrolling:touch] [&::-webkit-scrollbar]:hidden md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0" aria-label="Filtrar recursos">
+		<div class="-mx-1 flex snap-x snap-proximity flex-nowrap gap-x-5 gap-y-2 overflow-x-auto overscroll-x-contain px-1 pb-1 [scrollbar-width:none] [-webkit-overflow-scrolling:touch] [&::-webkit-scrollbar]:hidden md:mx-0 md:flex-wrap md:overflow-visible md:px-0 md:pb-0" aria-label={copy.filter}>
 			{categories.map((category) => (
 				<button
 					type="button"
@@ -82,23 +75,23 @@ const categoryStyles: Record<string, { filter: string; text: string }> = {
 				type="button"
 				class="resource-filter snap-start cursor-pointer whitespace-nowrap bg-transparent text-xs font-medium uppercase tracking-[0.12em] text-muted transition-colors duration-150 hover:bg-ink hover:text-white data-[active=true]:bg-ink data-[active=true]:text-white"
 				data-filter-free
-				aria-label="Solo gratis"
-				title="Solo gratis"
+				aria-label={copy.freeOnly}
+				title={copy.freeOnly}
 			>
-				GRATIS
+				{copy.free}
 			</button>
 		</div>
 		<button type="button" class="shrink-0 self-start text-xs font-medium uppercase tracking-[0.12em] text-muted transition-colors hover:text-ink" data-clear-filters>
-			Limpiar
+			{clear}
 		</button>
 	</div>
 </section>
 
-<section class="mt-6 overflow-x-auto" aria-label="Recursos audiovisuales">
+<section class="mt-6 overflow-x-auto" aria-label={copy.title}>
 	<div class="min-w-[36rem] border-t border-line">
 		<div class="grid grid-cols-[minmax(0,3fr)_minmax(0,1fr)] border-b border-line py-3 text-xs uppercase tracking-[0.1em] text-muted" aria-hidden="true">
-			<span class="font-bold">Enlace</span>
-			<span class="text-right font-bold">Categoría</span>
+			<span class="font-bold">{copy.link}</span>
+			<span class="text-right font-bold">{copy.category}</span>
 		</div>
 		{resources.map((resource) => (
 			<a
