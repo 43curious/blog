@@ -11,13 +11,13 @@ const es = {
 	siteDescription: SITE_DESCRIPTION,
 	navigation: {
 		label: 'Navegación principal',
-		language: 'Idioma',
 		home: 'Inicio',
 		resources: 'Recursos',
 		projects: 'Proyectos',
 	},
 	footer: {
 		label: 'Pie de página',
+		language: 'Idioma',
 		socialLinks: 'Enlaces sociales',
 		rss: 'Canal RSS',
 		toggleTheme: 'Cambiar tema claro u oscuro',
@@ -74,13 +74,13 @@ export const ui: Record<Locale, typeof es> = {
 		siteDescription: 'Ikus-entzunezko lanari buruzko oharrak, baliabideak eta artikuluak.',
 		navigation: {
 			label: 'Nabigazio nagusia',
-			language: 'Hizkuntza',
 			home: 'Hasiera',
 			resources: 'Baliabideak',
 			projects: 'Proiektuak',
 		},
 		footer: {
 			label: 'Orri-oina',
+			language: 'Hizkuntza',
 			socialLinks: 'Sare sozialetarako estekak',
 			rss: 'RSS jarioa (gaztelaniaz)',
 			toggleTheme: 'Aldatu gai argiaren eta ilunaren artean',

@@ -34,13 +34,13 @@ const canonicalURL = new URL(languagePaths[isArticle ? 'eu' : locale], Astro.sit
 	</head>
 	<body class="flex min-h-dvh flex-col bg-paper">
 		<div class="mx-4 mt-4 flex w-auto flex-1 flex-col gap-6 md:mx-8 md:mt-20 md:flex-row md:gap-0 lg:mx-20 lg:mt-20">
-			<Header languagePaths={languagePaths} />
+			<Header />
 			<main class:list={['min-w-0 flex-1 md:w-[calc(100%_-_200px)] md:flex-none', className]}>
 				<slot />
 			</main>
 		</div>
 		<div class="mx-4 mt-20 flex w-auto flex-col gap-6 pb-10 md:mx-8 md:flex-row md:gap-0 lg:mx-20 lg:pb-12">
-			<Footer />
+			<Footer languagePaths={languagePaths} />
 		</div>
 	</body>
 </html>

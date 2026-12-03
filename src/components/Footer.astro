@@ -1,12 +1,38 @@
 ---
-import { getLocale, ui } from '../i18n';
+import { getLocale, languageNames, type Locale, ui } from '../i18n';
+
+interface Props {
+	languagePaths: Record<Locale, string>;
+}
 
 const today = new Date();
-const { footer } = ui[getLocale(Astro.currentLocale)];
+const { languagePaths } = Astro.props;
+const locale = getLocale(Astro.currentLocale);
+const { footer } = ui[locale];
+const languages: Locale[] = ['eu', 'es'];
+const otherLocale = locale === 'eu' ? 'es' : 'eu';
 ---
 
 <footer class="w-full shrink-0 border-t border-line pt-6 font-sans text-xs uppercase tracking-[0.1em] text-muted md:w-[200px] md:basis-[200px]" aria-label={footer.label}>
 	<div class="flex flex-col gap-3">
+		<select
+			class="min-h-9 w-full max-w-[200px] cursor-pointer border border-line bg-paper px-2 font-mono text-xs text-ink normal-case tracking-normal"
+			aria-label={footer.language}
+			data-language-select
+			hidden
+		>
+			{languages.map((language) => (
+				<option lang={language} value={languagePaths[language]} selected={language === locale}>
+					{languageNames[language]}
+				</option>
+			))}
+		</select>
+		<noscript>
+			<a class="font-mono underline" href={languagePaths[otherLocale]} hreflang={otherLocale} lang={otherLocale}>
+				{languageNames[otherLocale]}
+			</a>
+		</noscript>
+
 		<div class="flex w-full items-center justify-between">
 			<div class="flex items-center gap-3" aria-label={footer.socialLinks}>
 				<a class="transition-colors hover:text-ink" href="https://github.com/43curious" aria-label="GitHub" rel="noreferrer" target="_blank">
@@ -68,6 +94,17 @@ const { footer } = ui[getLocale(Astro.currentLocale)];
 </footer>
 
 <script>
+	const languageSelect = document.querySelector<HTMLSelectElement>('[data-language-select]');
+	if (languageSelect) {
+		const currentPath = languageSelect.querySelector<HTMLOptionElement>('option[selected]')?.value;
+		languageSelect.addEventListener('change', () => window.location.assign(languageSelect.value));
+		window.addEventListener('pageshow', () => {
+			// Restore the page's language when the browser restores the previous document.
+			if (currentPath) languageSelect.value = currentPath;
+		});
+		languageSelect.hidden = false;
+	}
+
 	const themeToggle = document.querySelector('[data-theme-toggle]');
 	const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
