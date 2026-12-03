@@ -4,13 +4,14 @@ export const languageNames = { es: 'Español', eu: 'Euskara' } as const;
 export type Locale = keyof typeof languageNames;
 
 export function getLocale(currentLocale?: string): Locale {
-	return currentLocale === 'eu' ? 'eu' : 'es';
+	return currentLocale === 'es' ? 'es' : 'eu';
 }
 
 const es = {
 	siteDescription: SITE_DESCRIPTION,
 	navigation: {
 		label: 'Navegación principal',
+		language: 'Idioma',
 		home: 'Inicio',
 		resources: 'Recursos',
 		projects: 'Proyectos',
@@ -73,6 +74,7 @@ export const ui: Record<Locale, typeof es> = {
 		siteDescription: 'Ikus-entzunezko lanari buruzko oharrak, baliabideak eta artikuluak.',
 		navigation: {
 			label: 'Nabigazio nagusia',
+			language: 'Hizkuntza',
 			home: 'Hasiera',
 			resources: 'Baliabideak',
 			projects: 'Proiektuak',

@@ -14,12 +14,12 @@ interface Props {
 
 const locale = getLocale(Astro.currentLocale);
 const { title, description = ui[locale].siteDescription, class: className = '', isArticle = false } = Astro.props;
-const path = Astro.url.pathname.replace(/^\/eu(?=\/|$)/, '');
+const path = Astro.url.pathname.replace(/^\/es(?=\/|$)/, '');
 const languagePaths = {
 	es: getRelativeLocaleUrl('es', path),
 	eu: getRelativeLocaleUrl('eu', path),
 };
-const canonicalURL = new URL(languagePaths[isArticle ? 'es' : locale], Astro.site);
+const canonicalURL = new URL(languagePaths[isArticle ? 'eu' : locale], Astro.site);
 ---
 
 <!doctype html>

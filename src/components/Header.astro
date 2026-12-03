@@ -9,7 +9,7 @@ interface Props {
 
 const { languagePaths } = Astro.props;
 const locale = getLocale(Astro.currentLocale);
-const alternateLocale = locale === 'eu' ? 'es' : 'eu';
+const switcherLocales: Locale[] = ['eu', 'es'];
 const { navigation } = ui[locale];
 const links = [
 	{ href: getRelativeLocaleUrl(locale), label: navigation.home },
@@ -42,12 +42,27 @@ const currentLink = links.find((link) => link.href === pathname) ?? links[0];
 		</nav>
 	</details>
 
-	<a
-		class="mt-3 block w-fit text-xs uppercase text-muted underline underline-offset-2 hover:text-ink max-md:ml-auto md:mt-5"
-		href={languagePaths[alternateLocale]}
-		hreflang={alternateLocale}
-		lang={alternateLocale}
+	<nav
+		class="mt-3 ml-auto flex w-fit divide-x divide-line border border-line text-xs uppercase md:mt-5 md:ml-0"
+		aria-label={navigation.language}
 	>
-		{languageNames[alternateLocale]}
-	</a>
+		{switcherLocales.map((language) => language === locale ? (
+			<span
+				class="grid min-h-9 place-items-center bg-soft px-3 font-semibold text-ink"
+				lang={language}
+				aria-current="true"
+			>
+				{languageNames[language]}
+			</span>
+		) : (
+			<a
+				class="grid min-h-9 place-items-center px-3 text-muted hover:bg-soft hover:text-ink"
+				href={languagePaths[language]}
+				hreflang={language}
+				lang={language}
+			>
+				{languageNames[language]}
+			</a>
+		))}
+	</nav>
 </header>
