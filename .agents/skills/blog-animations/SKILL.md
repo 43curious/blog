@@ -1,6 +1,6 @@
 ---
 name: blog-animations
-description: Crea e integra ilustraciones animadas en los artículos del blog con Astro y CSS. Úsala para mostrar atajos, cambios de estado, comparaciones y flujos de trabajo con el estilo de «Cómo uso mi Mac».
+description: Crea e integra ilustraciones animadas en los artículos del blog con Astro y CSS. Úsala para mostrar atajos, cambios de estado, comparaciones y flujos de trabajo con el estilo de «Ordenagailuak hobeto erabiltzen».
 ---
 
 # Ilustraciones animadas del blog
@@ -13,7 +13,7 @@ Lee la sección del artículo y elige qué debe entenderse al ver un ciclo. En `
 | --- | --- | --- |
 | Un atajo que causa un cambio | `WindowManagement.astro` y `src/styles/shortcut-animations.css` | El modificador se pulsa primero, el efecto sigue a la tecla y la etiqueta cambia después de soltarla. |
 | Un proceso que avanza en paralelo a su efecto | `FuzzyFinding.astro` o `DeclarativeConfig.astro` | La consulta y los resultados, o el inventario y las aplicaciones, comparten una cronología. |
-| Dos atajos con efectos distintos | `KeyboardLayout.astro` | Las dos filas parten del mismo texto y muestran dónde acaba el cursor con cada atajo. |
+| Dos atajos con efectos distintos | `KeyboardLayout.astro` | Los atajos se alternan y el mismo cursor muestra ambos saltos en la misma línea. |
 | Una secuencia manual frente a una acción agrupada | `ProjectAutomation.astro` | Las filas se activan de una en una y la mitad derecha muestra una sola pulsación seguida de su resultado. |
 
 ## Dibuja y anima
