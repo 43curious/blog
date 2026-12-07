@@ -10,7 +10,7 @@ const { devices } = Astro.props;
 	<span class="audio-source">Mac</span>
 	<svg class="audio-pipe audio-trunk" viewBox="0 0 56 144" preserveAspectRatio="none"><path d="M0 72H14" /></svg>
 	{devices.map((name, index) => (
-		<div class="audio-branch" style={`--phase: ${(index - devices.length) * 2.7}s`} data-application data-device={name}>
+		<div class="audio-branch" style={`--phase: calc(${index - devices.length} * var(--shortcut-step))`} data-application data-device={name}>
 			<svg class="audio-pipe" viewBox="0 0 56 144" preserveAspectRatio="none">
 				<path d={index === 0
 					? 'M14 72Q22 72 22 64V40Q22 32 30 32H56'

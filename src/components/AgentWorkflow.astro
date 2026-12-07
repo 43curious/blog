@@ -1,17 +1,23 @@
 ---
 import { getLocale } from '../i18n';
 
-const { steps, caption } = {
+const { research, plan, implementation, caption } = {
 	es: {
-		steps: ['Investigación nocturna', 'Informe y plan', 'Implementación'],
+		research: 'Investigación nocturna',
+		plan: 'Informe y plan',
+		implementation: 'Aplicar el plan',
 		caption: 'El agente que investiga deja un informe y un plan durante la noche. El agente de implementación retoma el trabajo a partir del plan.',
 	},
 	eu: {
-		steps: ['Gaueko ikerketa', 'Txostena eta plana', 'Inplementazioa'],
+		research: 'Gaueko ikerketa',
+		plan: 'Txostena eta plana',
+		implementation: 'Plana gauzatu',
 		caption: 'Agente ikertzaileak txostena eta plana prestatzen ditu gauez. Inplementazio-agenteak lanari heltzen dio, plana abiapuntu hartuta.',
 	},
 	en: {
-		steps: ['Overnight research', 'Report and plan', 'Implementation'],
+		research: 'Overnight research',
+		plan: 'Report and plan',
+		implementation: 'Build from the plan',
 		caption: 'The research agent prepares a report and plan overnight. The implementation agent picks up from the plan.',
 	},
 }[getLocale(Astro.currentLocale)];
@@ -19,64 +25,151 @@ const { steps, caption } = {
 
 <figure class="agent-workflow">
 	<div class="stage" aria-hidden="true">
-		{steps.map((step, index) => (
-			<Fragment>
-				{index > 0 && <span class="arrow">→</span>}
-				<span class="step" style={`--delay: ${index * 2.4}s`}>{step}</span>
-			</Fragment>
-		))}
+		<div class="phase">
+			<div class="panel research">
+				<span class="moon"></span>
+				<span class="meter"><span class="progress"></span></span>
+			</div>
+			<span class="label">{research}</span>
+		</div>
+		<span class="arrow">→</span>
+		<div class="phase">
+			<div class="panel plan">
+				<span class="document">
+					{[100, 100, 60].map((width) => <span class="line" style={`--line-width: ${width}%`}></span>)}
+				</span>
+			</div>
+			<span class="label">{plan}</span>
+		</div>
+		<span class="arrow to-build">→</span>
+		<div class="phase">
+			<div class="panel build">
+				{[70, 90, 60].map((width, index) => (
+					<span class="task" style={`--line-width: ${width}%; --lag: ${index * 0.33}s`}>
+						<span class="check"></span><span class="line"></span>
+					</span>
+				))}
+			</div>
+			<span class="label">{implementation}</span>
+		</div>
 	</div>
 	<figcaption>{caption}</figcaption>
 </figure>
 
 <style>
-	.agent-workflow {
-		--cycle: 7.2s;
-		--active-ink: light-dark(#fff, #08071d);
-		max-width: 48rem;
-		margin: 2rem 0;
-	}
+	.agent-workflow { --cycle: 7.2s; max-width: 48rem; margin: 2rem 0; }
 
 	.stage {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
-		align-items: center;
-		gap: clamp(0.2rem, 1.5vw, 0.75rem);
-		min-height: 9rem;
-		padding: 0.75rem 0;
+		align-items: start;
+		gap: clamp(0.25rem, 2vw, 1rem);
+		max-width: 32rem;
+		margin-inline: auto;
+		padding-block: 0.8rem;
 	}
 
-	.step {
-		display: grid;
-		min-height: 3.75rem;
-		place-items: center;
-		padding: 0.35rem 0.2rem;
-		border: 1px solid var(--color-line);
-		background: var(--color-soft);
-		color: var(--color-ink);
-		font-size: clamp(0.65rem, 2.5vw, 0.85rem);
-		line-height: 1.2;
+	.phase { display: grid; justify-items: center; gap: 0.65rem; }
+	.label {
+		color: var(--color-muted);
+		font-size: clamp(0.65rem, 2.5vw, 0.78rem);
+		line-height: 1.25;
 		overflow-wrap: anywhere;
 		text-align: center;
 	}
 
-	.arrow { color: var(--color-muted); }
+	.panel {
+		display: grid;
+		width: min(100%, 7rem);
+		height: 5rem;
+		place-content: center;
+		gap: 0.4rem;
+		padding: 0.4rem;
+		border: 1px solid var(--color-line);
+		background: var(--color-soft);
+	}
+
+	.research { grid-template-columns: minmax(0, 2.8rem); justify-items: center; gap: 0.75rem; }
+	.moon {
+		width: 1.3rem;
+		height: 1.3rem;
+		transform: translate(0.14rem, -0.12rem);
+		border-radius: 50%;
+		box-shadow: -0.25rem 0.2rem 0 var(--color-focus);
+	}
+
+	.meter, .line { display: block; height: 0.18rem; border-radius: 1rem; }
+	.meter { width: 100%; background: var(--color-line); }
+	.progress {
+		display: block;
+		height: 100%;
+		transform-origin: left;
+		border-radius: inherit;
+		background: var(--color-focus);
+	}
+
+	.plan { background: transparent; border-style: dashed; }
+	.document {
+		display: grid;
+		width: 2rem;
+		height: 2.6rem;
+		align-content: center;
+		gap: 0.3rem;
+		padding: 0.35rem;
+		border: 1px solid var(--color-focus);
+		background: var(--color-paper);
+	}
+	.line { width: var(--line-width); background: var(--color-muted); }
+	.document .line:first-child { background: var(--color-focus); }
+
+	.build { grid-template-columns: minmax(0, 3.2rem); }
+	.task { display: grid; grid-template-columns: 0.57rem minmax(0, 1fr); align-items: center; gap: 0.28rem; }
+	.check {
+		display: grid;
+		width: 0.57rem;
+		height: 0.57rem;
+		place-items: center;
+		border: 1px solid var(--color-muted);
+	}
+	.check::after {
+		width: 0.35rem;
+		height: 0.35rem;
+		background: var(--color-focus);
+		content: '';
+	}
+
+	.arrow { align-self: start; margin-top: 1.75rem; color: var(--color-muted); }
 	figcaption { margin-top: 0.65rem; color: var(--color-muted); font-size: 0.7rem; line-height: 1.6; }
 
 	@media (prefers-reduced-motion: no-preference) {
-		.step { animation: highlight var(--cycle) ease var(--delay) infinite; }
+		.progress { animation: research-progress var(--cycle) ease infinite; }
+		.arrow { animation: handoff var(--cycle) ease infinite both; }
+		.to-build { animation-delay: 1.55s; }
+		.document { animation: deliver-plan var(--cycle) ease infinite; }
+		.check::after { animation: complete-task var(--cycle) ease var(--lag) infinite both; }
 	}
 
-	@keyframes highlight {
-		0%, 33.333%, 100% {
-			border-color: var(--color-line);
-			background: var(--color-soft);
-			color: var(--color-ink);
-		}
-		5%, 28% {
-			border-color: var(--color-focus);
-			background: var(--color-focus);
-			color: var(--active-ink);
-		}
+	@keyframes research-progress {
+		0%, 5%, 98%, 100% { transform: scaleX(0); }
+		29%, 92% { transform: scaleX(1); }
+		92% { opacity: 1; }
+		96%, 98% { opacity: 0; }
+	}
+
+	@keyframes handoff {
+		0%, 26%, 43%, 100% { transform: translateX(0); color: var(--color-muted); }
+		32%, 38% { transform: translateX(0.1rem); color: var(--color-focus); }
+	}
+
+	/* The report stays visible through the build, then resets while hidden. */
+	@keyframes deliver-plan {
+		0%, 27%, 97%, 100% { transform: translateX(-0.4rem); opacity: 0; }
+		40%, 90% { transform: translateX(0); opacity: 1; }
+		96% { transform: translateX(0); opacity: 0; }
+	}
+
+	@keyframes complete-task {
+		0%, 57%, 91%, 100% { transform: scale(0.3); opacity: 0; }
+		65%, 86% { transform: scale(1); opacity: 1; }
 	}
 </style>

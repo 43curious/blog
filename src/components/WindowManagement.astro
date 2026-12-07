@@ -63,11 +63,11 @@ const { shortcuts, targets, description, label } = {
 		<div class="demo-half">
 			<span class="half-label">{copy.shortcut}</span>
 			<div class="key-combo">
-				<kbd class="keycap modifier-key" data-modifier>ctrl</kbd>
+				<kbd class="keycap modifier-key shortcut-key shortcut-modifier" data-modifier>ctrl</kbd>
 				<span class="key-plus">+</span>
-				<kbd class="keycap combo-key" data-keycap>
+				<kbd class="keycap combo-key shortcut-key" data-keycap>
 					{shortcuts.map((key, index) => (
-						<span class="key-value" style={`--phase: ${(index - shortcuts.length) * 2.7}s`} data-key-value>{key}</span>
+						<span class="key-value" style={`--phase: calc(${index - shortcuts.length} * var(--shortcut-step))`} data-key-value>{key}</span>
 					))}
 				</kbd>
 			</div>
@@ -80,7 +80,7 @@ const { shortcuts, targets, description, label } = {
 			) : (
 				<div class:list={['application-stage', { 'layout-stage': hasTwoWindows, 'focus-stage': mode === 'focus' }]}>
 					{targets.map((name, index) => (
-						<div class="application-window" style={`--phase: ${(index - targets.length) * 2.7}s`} data-application>{name}</div>
+						<div class="application-window" style={`--phase: calc(${index - targets.length} * var(--shortcut-step))`} data-application>{name}</div>
 					))}
 				</div>
 			)}
@@ -91,7 +91,7 @@ const { shortcuts, targets, description, label } = {
 
 <style>
 	.window-demo {
-		--shortcut-cycle: 5.4s;
+		--shortcut-cycle: calc(2 * var(--shortcut-step));
 		--target-animation: shortcut-target-two;
 		--label-animation: shortcut-label-two;
 		--active-ink: light-dark(#fff, #08071d);
@@ -100,7 +100,7 @@ const { shortcuts, targets, description, label } = {
 	}
 
 	.window-demo[data-steps='4'] {
-		--shortcut-cycle: 10.8s;
+		--shortcut-cycle: calc(4 * var(--shortcut-step));
 		--target-animation: shortcut-target-four;
 		--label-animation: shortcut-label-four;
 	}
@@ -153,24 +153,11 @@ const { shortcuts, targets, description, label } = {
 		font-family: var(--font-mono);
 		font-size: 1rem;
 		line-height: 1;
-		animation: shortcut-letter-press 2.7s ease infinite;
 	}
 
 	.window-demo .modifier-key {
 		width: 4.5rem;
 		font-size: 0.85rem;
-		animation-name: shortcut-modifier-press;
-	}
-
-	/* Press Ctrl at 0.5s and the letter at 0.64s; both return by 1.34s. */
-	@keyframes shortcut-modifier-press {
-		0%, 18.518519%, 49.62963%, 100% { transform: translateY(0); background: var(--color-paper); color: var(--color-ink); border-color: var(--color-line); box-shadow: 0 4px 0 var(--color-line); }
-		22.962963%, 45.185185% { transform: translateY(4px); background: var(--color-focus); color: var(--active-ink); border-color: var(--color-focus); box-shadow: 0 0 0 var(--color-line); }
-	}
-
-	@keyframes shortcut-letter-press {
-		0%, 23.703704%, 49.62963%, 100% { transform: translateY(0); background: var(--color-paper); color: var(--color-ink); border-color: var(--color-line); box-shadow: 0 4px 0 var(--color-line); }
-		28.148148%, 45.185185% { transform: translateY(4px); background: var(--color-focus); color: var(--active-ink); border-color: var(--color-focus); box-shadow: 0 0 0 var(--color-line); }
 	}
 
 	.key-plus {

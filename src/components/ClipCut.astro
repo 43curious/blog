@@ -1,5 +1,6 @@
 ---
 import { getLocale } from '../i18n';
+import '../styles/shortcut-animations.css';
 
 const caption = {
 	es: '⌘ + B corta el clip en el punto marcado por el cabezal.',
@@ -10,10 +11,10 @@ const caption = {
 
 <figure class="clip-cut">
 	<div class="stage" aria-hidden="true">
-		<div class="keys">
-			<kbd class="modifier">⌘</kbd>
+		<div class="shortcut-keys">
+			<kbd class="shortcut-key shortcut-modifier">⌘</kbd>
 			<span>+</span>
-			<kbd class="blade-key">B</kbd>
+			<kbd class="shortcut-key">B</kbd>
 		</div>
 		<span class="arrow">→</span>
 		<div class="timeline">
@@ -27,8 +28,6 @@ const caption = {
 
 <style>
 	.clip-cut {
-		--cycle: 4s;
-		--active-ink: light-dark(#fff, #08071d);
 		max-width: 48rem;
 		margin: 2rem 0;
 	}
@@ -42,21 +41,7 @@ const caption = {
 		padding: 0.75rem;
 	}
 
-	.keys { display: flex; align-items: center; gap: 0.4rem; }
-	.keys span, .arrow { color: var(--color-muted); }
-	.keys kbd {
-		display: grid;
-		width: clamp(2rem, 8vw, 2.75rem);
-		height: 2.5rem;
-		place-items: center;
-		padding: 0;
-		border: 1px solid var(--color-line);
-		border-radius: 0.25rem;
-		background: var(--color-paper);
-		box-shadow: 0 3px 0 var(--color-line);
-		color: var(--color-ink);
-		font: 1rem / 1 var(--font-mono);
-	}
+	.arrow { color: var(--color-muted); }
 
 	.timeline {
 		position: relative;
@@ -90,25 +75,12 @@ const caption = {
 	figcaption { margin-top: 0.65rem; color: var(--color-muted); font-size: 0.7rem; line-height: 1.6; }
 
 	@media (prefers-reduced-motion: no-preference) {
-		.modifier, .blade-key { animation: press var(--cycle) ease infinite; }
-		.blade-key { animation-delay: 0.16s; }
-		.clip { animation: cut var(--cycle) ease infinite; }
-	}
-
-	@keyframes press {
-		0%, 19%, 45%, 100% { transform: translateY(0); }
-		24%, 40% {
-			transform: translateY(3px);
-			border-color: var(--color-focus);
-			background: var(--color-focus);
-			box-shadow: none;
-			color: var(--active-ink);
-		}
+		.clip { animation: cut var(--shortcut-step) ease infinite; }
 	}
 
 	@keyframes cut {
-		0%, 28%, 100% { transform: translateX(0); opacity: 1; }
-		36%, 88% { transform: translateX(var(--offset)); opacity: 1; }
+		0%, 31.851852%, 100% { transform: translateX(0); opacity: 1; }
+		38%, 88% { transform: translateX(var(--offset)); opacity: 1; }
 		94% { transform: translateX(var(--offset)); opacity: 0; }
 		95% { transform: translateX(0); opacity: 0; }
 	}

@@ -6,7 +6,7 @@ Pon en orden el reposo, el gesto, el efecto y el reinicio. Una pulsación baja l
 
 | Escena en el blog | Secuencia de referencia |
 | --- | --- |
-| `KeyboardLayout.astro` | En `4.4s`, Fn baja antes que J. El cursor se desplaza cuando J ya está pulsada, J sube antes que Fn y el cursor vuelve al inicio durante un fundido. |
+| `KeyboardLayout.astro` y `ClipCut.astro` | Comparten la pulsación de `WindowManagement.astro`. El cursor salta y el clip se divide una vez pulsada la segunda tecla. |
 | `ProjectAutomation.astro` | En `6s`, las filas manuales comparten keyframes y empiezan con intervalos de `0.9s`. A los `3s` empieza la pulsación de «Abrir proyecto». El resultado aparece a continuación y se mantiene visible antes del reinicio. |
 | `WindowManagement.astro` | Cada paso dura `2.7s`. Los desfases negativos de las variantes sitúan sus etiquetas y efectos en el tramo correcto desde el primer fotograma. Las etiquetas se muestran con `steps(1, end)` para evitar que se mezclen. |
 

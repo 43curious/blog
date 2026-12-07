@@ -13,7 +13,7 @@ Lee la sección del artículo y elige qué debe entenderse al ver un ciclo. En `
 | --- | --- | --- |
 | Un atajo que causa un cambio | `WindowManagement.astro` y `src/styles/shortcut-animations.css` | El modificador se pulsa primero, el efecto sigue a la tecla y la etiqueta cambia después de soltarla. |
 | Un proceso que avanza en paralelo a su efecto | `FuzzyFinding.astro` o `DeclarativeConfig.astro` | La consulta y los resultados, o el inventario y las aplicaciones, comparten una cronología. |
-| Dos disposiciones con el mismo resultado | `KeyboardLayout.astro` | Las dos siluetas quedan visibles y ambas desembocan en un único resultado. |
+| Dos atajos con efectos distintos | `KeyboardLayout.astro` | Las dos filas parten del mismo texto y muestran dónde acaba el cursor con cada atajo. |
 | Una secuencia manual frente a una acción agrupada | `ProjectAutomation.astro` | Las filas se activan de una en una y la mitad derecha muestra una sola pulsación seguida de su resultado. |
 
 ## Dibuja y anima

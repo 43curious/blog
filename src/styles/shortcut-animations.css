@@ -1,4 +1,46 @@
 /* A shared 2.7s step keeps key presses, labels and their effects synchronized. */
+:root {
+	--shortcut-step: 2.7s;
+}
+
+.shortcut-keys {
+	--active-ink: light-dark(#fff, #08071d);
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	color: var(--color-muted);
+}
+
+.shortcut-keys .shortcut-key {
+	display: grid;
+	width: clamp(2rem, 8vw, 2.75rem);
+	height: 2.5rem;
+	place-items: center;
+	padding: 0;
+	border: 1px solid var(--color-line);
+	border-radius: 0.25rem;
+	background: var(--color-paper);
+	box-shadow: 0 4px 0 var(--color-line);
+	color: var(--color-ink);
+	font: 1rem / 1 var(--font-mono);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.shortcut-key { animation: shortcut-letter-press var(--shortcut-step) ease infinite; }
+	.shortcut-modifier { animation-name: shortcut-modifier-press; }
+}
+
+/* The modifier starts at 0.5s, the other key at 0.64s, and both are back up at 1.34s. */
+@keyframes shortcut-modifier-press {
+	0%, 18.518519%, 49.62963%, 100% { transform: translateY(0); background: var(--color-paper); color: var(--color-ink); border-color: var(--color-line); box-shadow: 0 4px 0 var(--color-line); }
+	22.962963%, 45.185185% { transform: translateY(4px); background: var(--color-focus); color: var(--active-ink); border-color: var(--color-focus); box-shadow: 0 0 0 var(--color-line); }
+}
+
+@keyframes shortcut-letter-press {
+	0%, 23.703704%, 49.62963%, 100% { transform: translateY(0); background: var(--color-paper); color: var(--color-ink); border-color: var(--color-line); box-shadow: 0 4px 0 var(--color-line); }
+	28.148148%, 45.185185% { transform: translateY(4px); background: var(--color-focus); color: var(--active-ink); border-color: var(--color-focus); box-shadow: 0 0 0 var(--color-line); }
+}
+
 @property --shortcut-active {
 	syntax: '<number>';
 	inherits: true;

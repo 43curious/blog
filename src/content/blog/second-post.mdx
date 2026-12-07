@@ -19,6 +19,7 @@ import FuzzyFinding from '../../components/FuzzyFinding.astro';
 import KeyboardLayout from '../../components/KeyboardLayout.astro';
 import DeclarativeConfig from '../../components/DeclarativeConfig.astro';
 import ClipCut from '../../components/ClipCut.astro';
+import Dictation from '../../components/Dictation.astro';
 import AgentWorkflow from '../../components/AgentWorkflow.astro';
 
 El otro día pregunté en clase quién creía saber usar un ordenador correctamente. Poca gente levantó la mano, lo cual es irónico en una carrera como Comunicación Audiovisual, donde tareas tan variadas como escribir, editar vídeo o modificar una hoja de Excel están a la orden del día.
@@ -37,17 +38,21 @@ La ergonomía y los periféricos también son importantes. Poder levantarte y ca
 
 En mi caso, uso una mesa elevable para trabajar de pie y sentado, y un solo monitor que me ayuda a concentrarme en una tarea a la vez. Para editar uso un ratón con trackball, que la verdad funciona muy bien. Mi teclado de momento es un HHKB, aunque me gustaría cambiar a un teclado dividido en algún momento.
 
-<KeyboardLayout />
-
 ## Teclado y dictado
 
 Recomiendo mucho aprender a escribir sin mirar el teclado. Sí, es complicado al principio. Pero es una inversión con retorno rápido. En mi opinión, el teclado es, con diferencia, la manera más efectiva y eficiente de interactuar con un ordenador. Escribir sin mirar, saberse los atajos y no tener que mover las manos de sitio hace que todo sea más fluido y eficaz.
 
-Un ejemplo sencillo es editar vídeo. Cortar un clip con un atajo (`⌘ + B`) es mucho más rápido que cambiar de herramienta con el ratón. Un editor de vídeo corta cientos de clips al día. Al escribir, otro ejemplo es usar `⌥` o `⌘` con las flechas para moverte entre palabras y saltar a los límites de líneas o párrafos.
+Un ejemplo sencillo es editar vídeo. Cortar un clip con un atajo (`⌘ + B`) es mucho más rápido que cambiar de herramienta con el ratón. Un editor de vídeo corta cientos de clips al día.
 
 <ClipCut />
 
+Al escribir, otro ejemplo es usar `⌥` o `⌘` con las flechas para moverte entre palabras y saltar a los límites de líneas o párrafos.
+
+<KeyboardLayout />
+
 Lo último que he incorporado a mi flujo de trabajo es la transcripción con Wispr Flow. Es una herramienta cara, unos 12 € al mes, pero si escribes mucha prosa no técnica, merece muchísimo la pena. Sobre todo porque hablas mucho más rápido de lo que escribes. Incluso el dictado que viene con macOS es más que suficiente en muchos casos. La ventaja de Wispr Flow es la rapidez y la precisión, además de que puede escribir en euskera batua.
+
+<Dictation />
 
 Con la aplicación puedes grabar notas o incluso reuniones, y Wispr Flow te genera un resumen con las ideas principales. Cuando vas andando por la calle y tienes muchas cosas en la cabeza, puede ser una buena manera de «vomitarlo» todo para luego ordenarlo. Gran parte de este artículo está escrita con el dictado de macOS.
 

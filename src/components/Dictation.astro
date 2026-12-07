@@ -1,0 +1,122 @@
+---
+import { getLocale } from '../i18n';
+
+const { text, label, caption } = {
+	es: {
+		text: 'Una idea para el próximo vídeo.',
+		label: 'Texto',
+		caption: 'La voz se convierte en texto con el dictado de Wispr Flow.',
+	},
+	eu: {
+		text: 'Hurrengo bideorako ideia bat.',
+		label: 'Testua',
+		caption: 'Wispr Flowren diktaketak esandakoa testu bihurtzen du.',
+	},
+	en: {
+		text: 'An idea for the next video.',
+		label: 'Text',
+		caption: 'Wispr Flow turns speech into text as you dictate.',
+	},
+}[getLocale(Astro.currentLocale)];
+
+const words = text.split(' ');
+const peaks = [0.2, 0.48, 0.78, 0.4, 0.92, 0.58, 1, 0.66, 0.38, 0.56, 0.22];
+---
+
+<figure class="dictation-demo" style={`--word-count: ${words.length}`}>
+	<div class="stage" aria-hidden="true">
+		<div class="half">
+			<span class="label">Wispr Flow</span>
+			<div class="wave">
+				{peaks.map((peak, index) => (
+					<span class="bar" style={`--peak: ${peak}; --lag: ${(index % 4) * 55}ms`}></span>
+				))}
+			</div>
+		</div>
+		<span class="arrow">→</span>
+		<div class="half">
+			<span class="label">{label}</span>
+			<div class="transcript">
+				<span class="phrase">
+					{words.map((word, index) => (
+						<Fragment><span class="word" style={`--word-index: ${index}`}>{word}</span>{' '}</Fragment>
+					))}
+				</span>
+			</div>
+		</div>
+	</div>
+	<figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+	@property --dictation-progress {
+		syntax: '<number>';
+		inherits: true;
+		initial-value: 0;
+	}
+
+	.dictation-demo { --cycle: 5.4s; max-width: 48rem; margin: 2rem 0; }
+
+	.stage {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+		align-items: center;
+		gap: clamp(0.35rem, 2vw, 1rem);
+		min-height: 9rem;
+	}
+
+	.half { display: grid; justify-items: center; gap: 0.65rem; }
+	.label { color: var(--color-muted); font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; }
+	.arrow { margin-top: 1.5rem; color: var(--color-muted); }
+
+	.wave, .transcript {
+		display: flex;
+		width: min(100%, 14rem);
+		min-height: 3.75rem;
+		align-items: center;
+		border: 1px solid var(--color-line);
+		background: var(--color-soft);
+	}
+
+	.wave { justify-content: center; gap: clamp(2px, 0.7vw, 5px); }
+	.bar {
+		width: clamp(3px, 0.9vw, 5px);
+		height: 1.9rem;
+		transform: scaleY(var(--peak));
+		border-radius: 1rem;
+		background: var(--color-focus);
+	}
+
+	.transcript {
+		--dictation-progress: var(--word-count);
+		padding: 0.4rem 0.65rem;
+		font-size: 0.8rem;
+		line-height: 1.25;
+	}
+
+	.word { opacity: clamp(0, calc(var(--dictation-progress) - var(--word-index)), 1); }
+	figcaption { margin-top: 0.65rem; color: var(--color-muted); font-size: 0.7rem; line-height: 1.6; }
+
+	@media (prefers-reduced-motion: no-preference) {
+		.bar { animation: speak var(--cycle) ease var(--lag) infinite both; }
+		.transcript { animation: transcribe var(--cycle) linear infinite; }
+		.phrase { animation: fade-transcript var(--cycle) linear infinite; }
+	}
+
+	@keyframes speak {
+		0%, 6%, 51%, 100% { transform: scaleY(0.13); }
+		12%, 28%, 42% { transform: scaleY(var(--peak)); }
+		20%, 35% { transform: scaleY(calc(var(--peak) * 0.35 + 0.1)); }
+	}
+
+	/* Let the first words appear while the waveform is still moving. */
+	@keyframes transcribe {
+		0%, 24%, 94%, 100% { --dictation-progress: 0; }
+		70%, 93% { --dictation-progress: var(--word-count); }
+	}
+
+	@keyframes fade-transcript {
+		0%, 85%, 100% { opacity: 1; }
+		93%, 94% { opacity: 0; }
+	}
+</style>
