@@ -17,8 +17,7 @@ const { devices } = Astro.props;
 					: 'M14 72Q22 72 22 80V104Q22 112 30 112H56'} />
 			</svg>
 			<div class:list={['audio-output', { 'audio-output-secondary': index === 1 }]}>
-				<span class="audio-device">{index === 0 ? name : 'Altavoces'}</span>
-				<span class="audio-device-note">{index === 0 ? 'Auriculares' : 'MacBook Pro'}</span>
+				<span class="audio-device">{name}</span>
 			</div>
 		</div>
 	))}
@@ -66,21 +65,19 @@ const { devices } = Astro.props;
 		gap: 0.2rem;
 		padding: 0.5rem;
 		background: color-mix(in srgb, var(--color-soft), var(--color-focus) calc(var(--shortcut-active) * 100%));
-		color: color-mix(in srgb, var(--color-muted), #fff calc(var(--shortcut-active) * 100%));
+		color: color-mix(in srgb, var(--color-muted), var(--active-ink) calc(var(--shortcut-active) * 100%));
 		text-align: center;
 		line-height: 1.3;
 	}
 
 	.audio-output-secondary { top: 5rem; }
-	.audio-device { font-size: 0.8rem; font-weight: 500; }
-	.audio-device-note { font-size: 0.6rem; opacity: calc(1 - 0.25 * var(--shortcut-active)); }
+	.audio-device { font-size: 0.8rem; font-weight: 500; overflow-wrap: anywhere; }
 
 	@media (max-width: 480px) {
 		.audio-source { width: 1.5rem; height: 1.8rem; font-size: 0.55rem; }
 		.audio-pipe { left: 1.5rem; width: 1.25rem; }
 		.audio-output { left: 2.75rem; padding: 0.3rem; }
 		.audio-device { font-size: 0.65rem; }
-		.audio-device-note { font-size: 0.55rem; }
 	}
 
 	@media (prefers-reduced-motion: reduce) {

@@ -1,8 +1,12 @@
 ---
-const projects = [
-	'WaveSearch', 'Web de vídeo', 'Web del curso', 'Workflows', 'Web personal',
-	'TaldeBOT', 'Iko-Connect', 'tresna', 'Blog', 'Dotfiles', 'Recursos', 'Audio',
-];
+import { getLocale } from '../i18n';
+
+const copy = {
+	es: { search: 'Búsqueda', project: 'proyecto', projects: 'proyectos', sites: ['Web de vídeo', 'Web del curso', 'Web personal'], resources: 'Recursos', caption: 'Al escribir wvs aparece WaveSearch. Las letras coinciden en orden, aunque estén separadas.' },
+	eu: { search: 'Bilaketa', project: 'proiektu', projects: 'proiektu', sites: ['Bideoen weba', 'Ikastaroko weba', 'Nire weba'], resources: 'Baliabideak', caption: 'wvs idatzita, WaveSearch agertzen da. Letrak ordena berean daude, elkarren ondoan egon ez arren.' },
+	en: { search: 'Search', project: 'project', projects: 'projects', sites: ['Video website', 'Course website', 'Personal website'], resources: 'Resources', caption: 'Typing wvs finds WaveSearch. The letters match in order even though they are spaced apart.' },
+}[getLocale(Astro.currentLocale)];
+const projects = ['WaveSearch', ...copy.sites, 'Workflows', 'TaldeBOT', 'Iko-Connect', 'tresna', 'Blog', 'Dotfiles', copy.resources, 'Audio'];
 const word = 'wvs';
 const matchClasses = ['', 'match-first', 'match-second', 'match-third'];
 
@@ -24,7 +28,7 @@ const counts = [0, 1, 2, 3].map((length) => results.filter((result) => result.po
 <figure class="fuzzy-demo" data-fuzzy-finding>
 	<div class="demo-stage" aria-hidden="true">
 		<div class="demo-half">
-			<span class="half-label">Búsqueda</span>
+			<span class="half-label">{copy.search}</span>
 			<div class="search-controls">
 				<div class="query-line">
 					<span class="query-prompt">&gt;</span>
@@ -34,7 +38,7 @@ const counts = [0, 1, 2, 3].map((length) => results.filter((result) => result.po
 		</div>
 		<span class="demo-arrow">→</span>
 		<div class="demo-half">
-			<span class="half-label">Proyectos</span>
+			<span class="half-label">{copy.projects}</span>
 			<div class="results-stage">
 				<div class="result-list">
 					{results.map(({ name, positions }) => (
@@ -43,18 +47,18 @@ const counts = [0, 1, 2, 3].map((length) => results.filter((result) => result.po
 						</div>
 					))}
 					<div class="result-count">
-						{counts.map((count, index) => <span class={`count-state count-${index}`}>{count} {count === 1 ? 'proyecto' : 'proyectos'}</span>)}
+						{counts.map((count, index) => <span class={`count-state count-${index}`}>{count} {count === 1 ? copy.project : copy.projects}</span>)}
 					</div>
 				</div>
 				<div class="opened-result">WaveSearch</div>
 			</div>
 		</div>
 	</div>
-	<figcaption>wvs → WaveSearch. Las letras coinciden en orden, aunque estén separadas.</figcaption>
+	<figcaption>{copy.caption}</figcaption>
 </figure>
 
 <style>
-	.fuzzy-demo { --fuzzy-cycle: 2.76s; margin: 2rem 0; max-width: 48rem; }
+	.fuzzy-demo { --fuzzy-cycle: 2.76s; --active-ink: light-dark(#fff, #08071d); margin: 2rem 0; max-width: 48rem; }
 	.demo-stage { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 22rem; }
 	.demo-half { display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; padding: 1.5rem; }
 	.half-label { color: var(--color-muted); font-size: 0.6rem; line-height: 1; letter-spacing: 0.12em; text-transform: uppercase; }
@@ -81,7 +85,7 @@ const counts = [0, 1, 2, 3].map((length) => results.filter((result) => result.po
 	.count-1 { animation-name: fuzzy-count-first; }
 	.count-2 { animation-name: fuzzy-count-second; }
 	.count-3 { animation-name: fuzzy-count-third; }
-	.opened-result { position: absolute; top: 50%; display: flex; width: 100%; height: 6rem; align-items: center; justify-content: center; background: var(--color-focus); color: #fff; font-size: 1rem; font-weight: 500; opacity: 0; transform: translateY(calc(-50% + 0.4rem)); animation: fuzzy-open var(--fuzzy-cycle) linear infinite; }
+	.opened-result { position: absolute; top: 50%; display: flex; width: 100%; height: 6rem; align-items: center; justify-content: center; background: var(--color-focus); color: var(--active-ink); font-size: 1rem; font-weight: 500; opacity: 0; transform: translateY(calc(-50% + 0.4rem)); animation: fuzzy-open var(--fuzzy-cycle) linear infinite; }
 	figcaption { margin-top: 0.65rem; color: var(--color-muted); font-size: 0.7rem; line-height: 1.6; }
 
 	/* 2.76s loop: type at 0.6 / 0.78 / 0.96s, open at 1.66s. */
@@ -113,21 +117,21 @@ const counts = [0, 1, 2, 3].map((length) => results.filter((result) => result.po
 	}
 	@keyframes fuzzy-selection {
 		0%, 34.782609% { background: transparent; color: var(--color-muted); }
-		40.57971%, 100% { background: var(--color-focus); color: #fff; }
+		40.57971%, 100% { background: var(--color-focus); color: var(--active-ink); }
 	}
 	@keyframes fuzzy-match-first {
 		0%, 21.73913% { color: var(--color-muted); font-weight: 400; }
 		27.536232%, 34.782609% { color: var(--color-focus); font-weight: 700; text-decoration-color: transparent; }
-		40.57971%, 100% { color: #fff; font-weight: 700; text-decoration-color: #fff; }
+		40.57971%, 100% { color: var(--active-ink); font-weight: 700; text-decoration-color: var(--active-ink); }
 	}
 	@keyframes fuzzy-match-second {
 		0%, 28.26087% { color: var(--color-muted); font-weight: 400; }
 		34.057971%, 34.782609% { color: var(--color-focus); font-weight: 700; text-decoration-color: transparent; }
-		40.57971%, 100% { color: #fff; font-weight: 700; text-decoration-color: #fff; }
+		40.57971%, 100% { color: var(--active-ink); font-weight: 700; text-decoration-color: var(--active-ink); }
 	}
 	@keyframes fuzzy-match-third {
 		0%, 34.782609% { color: var(--color-muted); font-weight: 400; text-decoration-color: transparent; }
-		40.57971%, 100% { color: #fff; font-weight: 700; text-decoration-color: #fff; }
+		40.57971%, 100% { color: var(--active-ink); font-weight: 700; text-decoration-color: var(--active-ink); }
 	}
 	@keyframes fuzzy-count-all { 0% { opacity: 1; } 21.73913%, 100% { opacity: 0; } }
 	@keyframes fuzzy-count-first { 0%, 28.26087%, 100% { opacity: 0; } 21.73913% { opacity: 1; } }
@@ -150,8 +154,8 @@ const counts = [0, 1, 2, 3].map((length) => results.filter((result) => result.po
 		.query-text { width: 3ch; }
 		.result-list { opacity: 1; }
 		.result:not([data-match-level='3']) { height: 0; padding-block: 0; opacity: 0; }
-		.result[data-match-level='3'] { background: var(--color-focus); color: #fff; }
-		.match-first, .match-second, .match-third { color: #fff; font-weight: 700; text-decoration-color: #fff; }
+		.result[data-match-level='3'] { background: var(--color-focus); color: var(--active-ink); }
+		.match-first, .match-second, .match-third { color: var(--active-ink); font-weight: 700; text-decoration-color: var(--active-ink); }
 		.count-3 { opacity: 1; }
 	}
 </style>

@@ -30,7 +30,9 @@ heroImage: '../../assets/blog-placeholder-1.jpg'
 
 The schema is in `src/content.config.ts`. New article categories must be added there and to the tabs in `src/pages/index.astro`.
 
-To display a Basque title, add `translations.eu.title` to the frontmatter. You can also add `translations.eu.description`. Basque is the default at `/` and Spanish is available at `/es/`. The Basque pages fall back to Spanish for missing translations and share the Spanish article body. UI translations live in `src/i18n.ts`.
+Basque is the default at `/` and Spanish is available at `/es/`. Add localized article titles and descriptions under `translations.eu` or `translations.en` in the Spanish article's frontmatter.
+
+Put translated article bodies in `src/content/blog-translations/<locale>/<slug>.mdx`. The Basque article route uses the Spanish body when a translation is missing. English bodies get an article route under `/en/blog/` and appear in that article's language picker. UI translations live in `src/i18n.ts`.
 
 ## Use a chart in MDX
 

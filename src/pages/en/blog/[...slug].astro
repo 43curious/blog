@@ -1,0 +1,9 @@
+---
+import { type BlogPostProps as Props, getBlogStaticPaths } from '../../../blog';
+import BlogPost from '../../../layouts/BlogPost.astro';
+
+export const getStaticPaths = () => getBlogStaticPaths('en');
+
+---
+
+<BlogPost {...Astro.props} />

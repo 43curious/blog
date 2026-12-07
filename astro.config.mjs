@@ -8,7 +8,7 @@ import { defineConfig } from 'astro/config';
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://castro.eus',
-	i18n: { defaultLocale: 'eu', locales: ['eu', 'es'] },
+	i18n: { defaultLocale: 'eu', locales: ['eu', 'es', 'en'] },
 	prefetch: true,
 	experimental: { clientPrerender: true },
 	// Let the small static pages paint without a separate stylesheet request.
@@ -16,7 +16,7 @@ export default defineConfig({
 	integrations: [
 		mdx(),
 		sitemap({
-			// Both locales share the article body, so only list the original post URLs.
+			// The default article URLs link to their Spanish counterparts.
 			filter: (url) => !new URL(url).pathname.startsWith('/es/blog/'),
 		}),
 	],

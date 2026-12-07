@@ -3,23 +3,35 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import { getLocale, ui } from '../i18n';
+import { getLocale, type Locale, ui } from '../i18n';
 
 interface Props {
 	title: string;
 	description?: string;
 	class?: string;
-	isArticle?: boolean;
+	articleLanguages?: Locale[];
 }
 
 const locale = getLocale(Astro.currentLocale);
-const { title, description = ui[locale].siteDescription, class: className = '', isArticle = false } = Astro.props;
-const path = Astro.url.pathname.replace(/^\/es(?=\/|$)/, '');
-const languagePaths = {
+const { title, description = ui[locale].siteDescription, class: className = '', articleLanguages } = Astro.props;
+const path = Astro.url.pathname.replace(/^\/(es|en)(?=\/|$)/, '');
+const languagePaths: Partial<Record<Locale, string>> = {
 	es: getRelativeLocaleUrl('es', path),
 	eu: getRelativeLocaleUrl('eu', path),
 };
-const canonicalURL = new URL(languagePaths[isArticle ? 'eu' : locale], Astro.site);
+if (articleLanguages?.includes('en')) languagePaths.en = getRelativeLocaleUrl('en', path);
+
+let canonicalLocale = locale;
+let alternatePaths: Partial<Record<Locale, string>> | undefined = languagePaths;
+if (articleLanguages?.length === 1) {
+	// Keep the default URL canonical for articles that share a single body.
+	canonicalLocale = 'eu';
+	alternatePaths = undefined;
+} else if (articleLanguages) {
+	if (!articleLanguages.includes(locale)) canonicalLocale = 'es';
+	alternatePaths = Object.fromEntries(articleLanguages.map((language) => [language, languagePaths[language]]));
+}
+const canonicalURL = new URL(getRelativeLocaleUrl(canonicalLocale, path), Astro.site);
 ---
 
 <!doctype html>
@@ -29,7 +41,7 @@ const canonicalURL = new URL(languagePaths[isArticle ? 'eu' : locale], Astro.sit
 			title={title}
 			description={description}
 			canonicalURL={canonicalURL}
-			alternatePaths={isArticle ? undefined : languagePaths}
+			alternatePaths={alternatePaths}
 		/>
 	</head>
 	<body class="flex min-h-dvh flex-col bg-paper">

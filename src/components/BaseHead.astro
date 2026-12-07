@@ -11,7 +11,7 @@ interface Props {
 	title: string;
 	description: string;
 	canonicalURL: URL;
-	alternatePaths?: Record<Locale, string>;
+	alternatePaths?: Partial<Record<Locale, string>>;
 	image?: ImageMetadata;
 }
 

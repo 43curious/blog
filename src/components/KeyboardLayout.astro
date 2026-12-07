@@ -1,4 +1,6 @@
 ---
+import { getLocale } from '../i18n';
+
 type Key = number | 'Fn' | 'J';
 
 const left: Key[][] = [
@@ -20,8 +22,13 @@ const compact: Key[][] = [
 	[2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.5, 'Fn'],
 	[1.5, 1.5, 6, 1.5, 1.5],
 ];
+const copy = {
+	es: { split: 'Teclado dividido', caption: 'Ejemplo de una capa de navegación en dos formatos de teclado. Fn + J mueve el cursor una posición a la izquierda.' },
+	eu: { split: 'Teklatu zatitua', caption: 'Nabigazio-geruza baten adibidea bi teklatu-formatutan. Fn + J-k kurtsorea posizio bat ezkerrera mugitzen du.' },
+	en: { split: 'Split keyboard', caption: 'An example of a navigation layer on two keyboard layouts. Fn + J moves the cursor one position to the left.' },
+}[getLocale(Astro.currentLocale)];
 const layouts = [
-	{ name: 'Split', parts: [left, right] },
+	{ name: copy.split, parts: [left, right] },
 	{ name: 'HHKB', parts: [compact] },
 ];
 ---
@@ -53,7 +60,7 @@ const layouts = [
 		<span class="result-arrow">↓</span>
 		<div class="editor-preview"><span class="editor-text">abc<span class="cursor"></span></span></div>
 	</div>
-	<figcaption>Ejemplo de capa de navegación. En el split y el HHKB, Fn + J mueve el cursor una posición a la izquierda.</figcaption>
+	<figcaption>{copy.caption}</figcaption>
 </figure>
 
 <style>

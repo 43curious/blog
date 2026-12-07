@@ -1,0 +1,99 @@
+import WindowManagement from '../../../components/WindowManagement.astro';
+import FuzzyFinding from '../../../components/FuzzyFinding.astro';
+import KeyboardLayout from '../../../components/KeyboardLayout.astro';
+import DeclarativeConfig from '../../../components/DeclarativeConfig.astro';
+import ClipCut from '../../../components/ClipCut.astro';
+import AgentWorkflow from '../../../components/AgentWorkflow.astro';
+
+Lehengo egunean, klasean, nork uste zuen ordenagailua behar bezala erabiltzen zekiela galdetu nuen. Gutxik altxatu zuten eskua. Badauka bere ironia Ikus-entzunezko Komunikazioko gradu batean, idaztea, bideoa editatzea edo Excel-eko orri bat aldatzea eguneroko kontuak baitira.
+
+Bitxia da zenbat erabiltzen ditugun ordenagailuak eta mugikorrak, eta zenbat gauza ez ditugun oraindik ulertzen haiei buruz. Gure tresnak egoera askotan ondo ezagutzea dirua edukitzea bezalakoa da. Haiei buruz pentsatu beharrik gabe ibiltzeko aukera ematen digu. Gauzak hain azkar aldatzen diren eta agenteek pixkanaka gero eta leku handiagoa hartzen duten honetan, hona hemen ordenagailua modu aurreratuagoan erabiltzeko egunero aplikatzen ditudan ideia batzuk.
+
+Ekintza horiek guztiek interes konposatuaren logikari jarraitzen diote. Banan-banan, oso txikiak dira eta hutsalak iruditu dakizkizuke. Batuta, ordea, zure laneko edo ikasketetako egunaren zati handi bat hartzen dute.
+
+## Distrakziorik gabeko ingurunea
+
+Hasteko, presta dezagun lanerako leku fisikoa.
+
+Mugikorra ondoan edukitzeak, jakinarazpen bakoitzarekin dar-dar edo sare sozialak irekita, ez du laguntzen kontzentratzen. Horregatik, lanean ari naizen lekutik urrun uzten saiatzen naiz. Macarekin sinkronizatuta daukat, eta norbaitek deitzen badit, ordenagailutik bertatik erantzun dezaket. Gainera, bi faktoreko autentifikazio-kode guztiak pasahitz-kudeatzailean gordetzen ditut, eta SMS bidezko egiaztapena desgaituta daukat.
+
+Ergonomia eta periferikoak ere garrantzitsuak dira. Zutitu eta jarreraz aldatu ahal izateak asko laguntzen du, batez ere lan-saio luzeetan. Altuera erregulagarriko mahai batek, trackballdun sagu batek edo teklatu zatitu batek lan-saioa erosoago egin dezakete.
+
+Nik altuera erregulagarriko mahai bat erabiltzen dut, zutik zein eserita lan egiteko, eta monitore bakarra dut, aldi berean zeregin bakarrean kontzentratzen laguntzen didana. Editatzeko, trackballdun sagua erabiltzen dut, eta egia esan, oso ondo dabil. Oraingoz HHKB teklatua erabiltzen dut, baina noizbait teklatu zatitu batera aldatu nahiko nuke.
+
+<KeyboardLayout />
+
+## Teklatua eta diktaketa
+
+Teklatuari begiratu gabe idazten ikastea gomendatzen dut. Bai, hasieran zaila da. Baina berehala etekina ematen duen inbertsioa da. Nire ustez, teklatua da, alde handiz, ordenagailuarekin jarduteko modurik eraginkorrena. Begiratu gabe idazteak, lasterbideak buruz jakiteak eta eskuak lekuz aldatu behar ez izateak dena arinago eta eraginkorrago egiten du.
+
+Adibide erraz bat bideoa editatzea da. Klip bat lasterbide batekin (`⌘ + B`) moztea askoz azkarragoa da saguarekin tresnaz aldatzea baino. Bideo-editore batek ehunka klip mozten ditu egunean. Idaztean, beste adibide bat da `⌥` edo `⌘` geziekin batera erabiltzea, hitz batetik bestera edo lerro eta paragrafoen hasierara zein amaierara jauzi egiteko.
+
+<ClipCut />
+
+Nire lan egiteko moduan sartu dudan azken gauza Wispr Flow bidezko transkripzioa da. Tresna garestia da, 12 € inguru hilean, baina prosa ez-tekniko asko idazten baduzu, merezi du. Batez ere idatzi baino askoz azkarrago hitz egiten duzulako. Kasu askotan, macOSekin datorren diktaketa-tresna nahikoa eta sobera da. Wispr Flowren abantaila azkartasuna eta zehaztasuna dira, eta euskara batuan ere idatz dezake.
+
+Aplikazioarekin oharrak edo bilerak ere grabatu ditzakezu, eta Wispr Flowk ideia nagusien laburpena egiten dizu. Kalean oinez zoazela buruan gauza asko badituzu, dena «botatzeko» eta gero ordenatzeko modu ona izan daiteke. Artikulu honen zati handi bat macOSeko diktaketarekin idatzi dut.
+
+## Nabigazioa eta leihoen kudeaketa
+
+Teklatuan trebatuta gaudenean, leihoak menderatzeko garaia da. Mahaigaineko edozein sistema eragilek berez antolatzen ez diren leiho flotagarriak ditu. Horrek arazo bat dakar, edozein fitxategi aldatzeko lanaren % 90 hura alda dezakezun tokira iristea baita.
+
+macOSek eta Windowsek `⌘ + Tab` eta `Alt + Tab` lasterbide ezagunak dituzte aplikazioz azkar aldatzeko. Applek Mission Control izeneko funtzio bat ere badu. Azkarrak diruditen arren, joan nahi duzun lekua begiz bilatu behar duzu oraindik.
+
+ThePrimeagenek oso ondo azaldu zuen bere bideoetako batean. StarCraft bideo-jokoan oinarritutako ideia da tekla-konbinazio bat sakatuta joan nahi duzun lekura iristea. Hori da leiho-kudeatzaile edo *window manager* deitzen diogunaren oinarria.
+
+Sistema eragilean lan-eremu birtualak sortzen dituen softwarea da. Teklatuko lasterbideen bidez sar zaitezke eremu horietara. Aplikazio bat baino gehiago egon daiteke eremu berean, eta leihoak automatikoki antolatzen dira mosaikoan, pantaila aprobetxatzeko. Horrela, eremu batetik bestera jauzi egitea eta nahi duzun lekura iristea erraza da.
+
+Hona hemen nire konfigurazioa, adibidez.
+
+- **1. eremua.** Rex, programatzeko eta agenteekin lan egiteko.
+- **2. eremua.** Helium edo Zen, nabigatzeko.
+- **3. eremua.** Egutegia.
+- **4. eremua.** Oharrak.
+
+AeroSpace izeneko aplikazioa erabiltzen dut. Spotlightetik aplikazio bat irekitzen dudanean, AeroSpacek automatikoki jartzen du esleitu diodan eremuan. `Ctrl + 1`, `Ctrl + 2`, `Ctrl + 3` eta `Ctrl + 4` erabiltzen ditut eremu birtual batetik bestera joateko.
+
+<WindowManagement mode="workspaces" />
+
+Leiho gehiago irekitzean, handitu eta bata bestearen gainean pila ditzaket, edo mosaikoan antolatu.
+
+<WindowManagement mode="layouts" />
+
+`Ctrl + J` edo `Ctrl + K` erabilita, eremu birtual horretan nahi dudan aplikazioari ematen diot fokua.
+
+<WindowManagement mode="focus" />
+
+Sistemako lasterbideak ere baditut. `Ctrl + E` edo `Ctrl + R` erabiltzen ditut Maceko audio-irteera entzungailuetara edo bozgorailuetara aldatzeko.
+
+<WindowManagement mode="audio" />
+
+## Bilaketa lausoa
+
+Nahi dugun aplikaziora iritsita, bilatzen ari garen fitxategira iristea falta da. Bilaketa lausoak edo *fuzzy finding*-ak testu-kateen arteko gutxi gorabeherako bat-etortzeak erabiltzen ditu bilatzeko. Etengabe erabiltzen dugu, normalean atzeko planoan gertatzen bada ere.
+
+<FuzzyFinding />
+
+macOS erabiliko dut idatziz leku batera nola iritsi erakusteko. Finder-en, `⌘ + Shift + G` lasterbideak elkarrizketa-koadro bat irekitzen du. Bertan karpeta baten bide-izena idatzi eta zuzenean joan naiteke hara. Niretzat errazagoa da karpetaz karpeta ibiltzea baino.
+
+Google Chrome bezalako nabigatzaileetan, `⌘ + Shift + A` erabil dezaket irekita ditudan fitxen artean bilatzeko. Etengabe erabiltzen dut.
+
+## Konfigurazio deklaratiboa
+
+Sistema eragilea txukun mantentzea ere garrantzitsua da, behar ditudan aplikazioekin, ez bat gehiago, ez bat gutxiago. Prozesua errazteko, konfigurazio deklaratiboa erabiltzen dut. Sisteman nahi ditudan aplikazioak eta ezarpenak fitxategi batean zerrendatzen ditut. Zerbait fitxategi horretan agertzen ez bada, ez da nire konfigurazioaren parte.
+
+Nik Brewfile bat daukat, instalatuta ditudan aplikazio guztiak zerrendatzen dituen Homebrew-eko fitxategi bat. Aplikazio bat fitxategian badago, sisteman instalatuta dago. Zerrendan ez badago, ez dago instalatuta. Mise-en-place izeneko tresna txiki bat ere erabiltzen dut. Ideia bera aplikatzen diet macOSeko ezarpenei eta hobespenei.
+
+<DeclarativeConfig />
+
+## Ikertzailea eta inplementatzailea
+
+Agenteak dagoeneko nire lan egiteko moduaren parte dira, eta ahalik eta eraginkorren erabiltzen saiatzen naiz. Horren zati handi bat da zeregin bakoitzerako zein agente den egokiena jakitea eta une bakoitzean martxan ditudanak kudeatu ahal izatea.
+
+Mitchell Hashimotoren printzipioei jarraituz, ondo moldatzen ari naiz bi agente mota erabiltzen. Ikertzeko modelo garesti bat erabiltzen dut, Fable edo Astra kasu, eta inplementatzeko, merkeago bat, Sol edo Opus kasu.
+
+Agente ahaltsuenak gauez uzten ditut lanean, ikertu dutenari buruzko txosten bat eta inplementazio-plan zehatz bat presta ditzaten. Ondoren, inplementazio-agenteek plana irakurri eta pixkanaka gauzatzen dute.
+
+<AgentWorkflow />
+
+Hashimotoren taldeak egindako terminala eta multiplexadorea ere erabiltzen ditut. Agenteak modu teknikoago batean kudeatu nahi dituenak [Rex](https://www.superlogical.com/rex) erabil dezake.

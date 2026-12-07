@@ -5,10 +5,11 @@ import HeaderLink from './HeaderLink.astro';
 
 const locale = getLocale(Astro.currentLocale);
 const { navigation } = ui[locale];
+const navigationLocale = locale === 'en' ? 'eu' : locale;
 const links = [
-	{ href: getRelativeLocaleUrl(locale), label: navigation.home },
-	{ href: getRelativeLocaleUrl(locale, 'resources'), label: navigation.resources },
-	{ href: getRelativeLocaleUrl(locale, 'projects'), label: navigation.projects },
+	{ href: getRelativeLocaleUrl(navigationLocale), label: navigation.home },
+	{ href: getRelativeLocaleUrl(navigationLocale, 'resources'), label: navigation.resources },
+	{ href: getRelativeLocaleUrl(navigationLocale, 'projects'), label: navigation.projects },
 ];
 
 const pathname = Astro.url.pathname.replace(/\/?$/, '/');
@@ -17,7 +18,7 @@ const currentLink = links.find((link) => link.href === pathname) ?? links[0];
 
 <header class="relative z-50 w-full shrink-0 font-sans text-sm md:sticky md:top-20 md:h-fit md:w-[200px] md:basis-[200px]">
 	<nav class="hidden flex-col items-start text-muted uppercase md:flex" aria-label={navigation.label}>
-		{links.map((link) => <HeaderLink href={link.href} active={link === currentLink}>{link.label}</HeaderLink>)}
+		{links.map((link) => <HeaderLink href={link.href} hreflang={navigationLocale} active={link === currentLink}>{link.label}</HeaderLink>)}
 	</nav>
 
 	<details class="group relative md:hidden">
@@ -32,7 +33,7 @@ const currentLink = links.find((link) => link.href === pathname) ?? links[0];
 			</span>
 		</summary>
 		<nav class="absolute left-0 right-0 top-full z-[60] mt-2 flex flex-col items-start border border-line bg-white p-5 text-base text-muted uppercase shadow-[0_14px_30px_rgb(0_0_0/0.06)]" aria-label={navigation.label}>
-			{links.map((link) => <HeaderLink href={link.href} active={link === currentLink}>{link.label}</HeaderLink>)}
+			{links.map((link) => <HeaderLink href={link.href} hreflang={navigationLocale} active={link === currentLink}>{link.label}</HeaderLink>)}
 		</nav>
 	</details>
 </header>

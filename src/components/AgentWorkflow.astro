@@ -1,0 +1,82 @@
+---
+import { getLocale } from '../i18n';
+
+const { steps, caption } = {
+	es: {
+		steps: ['Investigación nocturna', 'Informe y plan', 'Implementación'],
+		caption: 'El agente que investiga deja un informe y un plan durante la noche. El agente de implementación retoma el trabajo a partir del plan.',
+	},
+	eu: {
+		steps: ['Gaueko ikerketa', 'Txostena eta plana', 'Inplementazioa'],
+		caption: 'Agente ikertzaileak txostena eta plana prestatzen ditu gauez. Inplementazio-agenteak lanari heltzen dio, plana abiapuntu hartuta.',
+	},
+	en: {
+		steps: ['Overnight research', 'Report and plan', 'Implementation'],
+		caption: 'The research agent prepares a report and plan overnight. The implementation agent picks up from the plan.',
+	},
+}[getLocale(Astro.currentLocale)];
+---
+
+<figure class="agent-workflow">
+	<div class="stage" aria-hidden="true">
+		{steps.map((step, index) => (
+			<Fragment>
+				{index > 0 && <span class="arrow">→</span>}
+				<span class="step" style={`--delay: ${index * 2.4}s`}>{step}</span>
+			</Fragment>
+		))}
+	</div>
+	<figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+	.agent-workflow {
+		--cycle: 7.2s;
+		--active-ink: light-dark(#fff, #08071d);
+		max-width: 48rem;
+		margin: 2rem 0;
+	}
+
+	.stage {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+		align-items: center;
+		gap: clamp(0.2rem, 1.5vw, 0.75rem);
+		min-height: 9rem;
+		padding: 0.75rem 0;
+	}
+
+	.step {
+		display: grid;
+		min-height: 3.75rem;
+		place-items: center;
+		padding: 0.35rem 0.2rem;
+		border: 1px solid var(--color-line);
+		background: var(--color-soft);
+		color: var(--color-ink);
+		font-size: clamp(0.65rem, 2.5vw, 0.85rem);
+		line-height: 1.2;
+		overflow-wrap: anywhere;
+		text-align: center;
+	}
+
+	.arrow { color: var(--color-muted); }
+	figcaption { margin-top: 0.65rem; color: var(--color-muted); font-size: 0.7rem; line-height: 1.6; }
+
+	@media (prefers-reduced-motion: no-preference) {
+		.step { animation: highlight var(--cycle) ease var(--delay) infinite; }
+	}
+
+	@keyframes highlight {
+		0%, 33.333%, 100% {
+			border-color: var(--color-line);
+			background: var(--color-soft);
+			color: var(--color-ink);
+		}
+		5%, 28% {
+			border-color: var(--color-focus);
+			background: var(--color-focus);
+			color: var(--active-ink);
+		}
+	}
+</style>

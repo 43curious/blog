@@ -1,4 +1,11 @@
 ---
+import { getLocale } from '../i18n';
+
+const copy = {
+	es: { entries: 'entradas', applications: 'aplicaciones', caption: 'Al sincronizar, se instalan las aplicaciones nuevas. Si la sincronización incluye una limpieza, también se retiran las que hayas quitado del Brewfile.' },
+	eu: { entries: 'sarrera', applications: 'aplikazio', caption: 'Sinkronizatzean, aplikazio berriak instalatzen dira. Garbiketa ere egiten baduzu, Brewfile-tik kendutakoak desinstalatzen dira.' },
+	en: { entries: 'entries', applications: 'apps', caption: 'Syncing installs new apps. If you also run a cleanup, apps you removed from the Brewfile are uninstalled.' },
+}[getLocale(Astro.currentLocale)];
 const applications = [
 	{ package: 'zen', name: 'Zen', letter: 'Z' },
 	{ package: 'iina', name: 'IINA', letter: 'I' },
@@ -20,13 +27,13 @@ const applications = [
 					<div class="configuration-entry changed-entry">
 						<span class="entry-sign"><span class="add-sign">+</span><span class="remove-sign">−</span></span><span class="entry-text">cask "blender"</span>
 					</div>
-					<span class="inventory-count list-count"><span>3 entradas</span><span class="count-four">4 entradas</span></span>
+					<span class="inventory-count list-count"><span>3 {copy.entries}</span><span class="count-four">4 {copy.entries}</span></span>
 				</div>
 			</div>
 		</div>
 		<span class="demo-arrow">→</span>
 		<div class="demo-half">
-			<span class="half-label">Aplicaciones</span>
+			<span class="half-label">{copy.applications}</span>
 			<div class="content-stage dock-stage">
 				<div class="dock-preview">
 					<div class="dock">
@@ -39,12 +46,12 @@ const applications = [
 							<span class="dock-icon">B</span>
 						</div>
 					</div>
-					<span class="inventory-count dock-count"><span>3 aplicaciones</span><span class="count-four">4 aplicaciones</span></span>
+					<span class="inventory-count dock-count"><span>3 {copy.applications}</span><span class="count-four">4 {copy.applications}</span></span>
 				</div>
 			</div>
 		</div>
 	</div>
-	<figcaption>Añadir → instalar. Quitar → retirar al sincronizar con limpieza.</figcaption>
+	<figcaption>{copy.caption}</figcaption>
 </figure>
 
 
@@ -52,6 +59,7 @@ const applications = [
 	.declarative-demo {
 		--addition: light-dark(#15803d, #4ade80);
 		--removal: light-dark(#b91c1c, #f87171);
+		--active-ink: light-dark(#fff, #08071d);
 		--configuration-cycle: 4.7s;
 		margin: 2rem 0;
 		max-width: 48rem;
@@ -88,7 +96,7 @@ const applications = [
 	}
 
 	.dock-slot { display: flex; flex: none; width: calc(var(--dock-size) + var(--dock-gap)); height: var(--dock-size); align-items: center; justify-content: center; }
-	.dock-icon { display: flex; flex: none; width: var(--dock-size); height: var(--dock-size); align-items: center; justify-content: center; border-radius: 0.25rem; background: var(--color-focus); color: #fff; font-family: var(--font-mono); font-size: clamp(0.65rem, 1.4vw, 0.85rem); line-height: 1; }
+	.dock-icon { display: flex; flex: none; width: var(--dock-size); height: var(--dock-size); align-items: center; justify-content: center; border-radius: 0.25rem; background: var(--color-focus); color: var(--active-ink); font-family: var(--font-mono); font-size: clamp(0.65rem, 1.4vw, 0.85rem); line-height: 1; }
 	.changed-slot { width: 0; overflow: hidden; opacity: 0; transform: translateY(0.5rem) scale(0.8); animation: configuration-install var(--configuration-cycle) linear infinite; }
 	.changed-slot .dock-icon { animation: configuration-icon-color var(--configuration-cycle) linear infinite; }
 	figcaption { margin-top: 0.65rem; color: var(--color-muted); font-size: 0.7rem; line-height: 1.6; }
@@ -109,7 +117,7 @@ const applications = [
 	}
 	@keyframes configuration-icon-color {
 		0%, 39.361702% { background: var(--addition); color: var(--color-paper); }
-		43.191489%, 62.765957% { background: var(--color-focus); color: #fff; }
+		43.191489%, 62.765957% { background: var(--color-focus); color: var(--active-ink); }
 		66.595745%, 100% { background: var(--removal); color: var(--color-paper); }
 	}
 	@keyframes configuration-delete-mark {

@@ -11,9 +11,9 @@
 	20.740741%, 65.925926% { --shortcut-active: 1; }
 }
 
-@keyframes shortcut-target-three {
-	0%, 10.617284%, 47.160494%, 100% { --shortcut-active: 0; }
-	13.82716%, 43.950617% { --shortcut-active: 1; }
+@keyframes shortcut-target-four {
+	0%, 7.962963%, 35.37037%, 100% { --shortcut-active: 0; }
+	10.37037%, 32.962963% { --shortcut-active: 1; }
 }
 
 /* The next label appears at 1.34s, after the 0.12s release finishes. */
@@ -22,7 +22,7 @@
 	24.814815% { opacity: 0; }
 }
 
-@keyframes shortcut-label-three {
-	0%, 83.209877%, 100% { opacity: 1; }
-	16.54321% { opacity: 0; }
+@keyframes shortcut-label-four {
+	0%, 87.407407%, 100% { opacity: 1; }
+	12.407407% { opacity: 0; }
 }

@@ -1,10 +1,10 @@
 import { SITE_DESCRIPTION } from './consts';
 
-export const languageNames = { es: 'Español', eu: 'Euskera' } as const;
+export const languageNames = { eu: 'Euskera', es: 'Español', en: 'English' } as const;
 export type Locale = keyof typeof languageNames;
 
 export function getLocale(currentLocale?: string): Locale {
-	return currentLocale === 'es' ? 'es' : 'eu';
+	return currentLocale === 'es' || currentLocale === 'en' ? currentLocale : 'eu';
 }
 
 const es = {
@@ -70,6 +70,33 @@ const es = {
 
 export const ui: Record<Locale, typeof es> = {
 	es,
+	en: {
+		...es,
+		siteDescription: 'Notes, resources, and articles about audiovisual work.',
+		navigation: {
+			label: 'Main navigation',
+			home: 'Home',
+			resources: 'Resources',
+			projects: 'Projects',
+		},
+		footer: {
+			label: 'Footer',
+			language: 'Language',
+			socialLinks: 'Social links',
+			rss: 'RSS feed in Spanish',
+			toggleTheme: 'Switch between light and dark themes',
+			lightMode: 'Light mode',
+			darkMode: 'Dark mode',
+		},
+		post: {
+			updated: 'Updated',
+			contents: 'Table of contents',
+			spanishBodyNotice: 'This article is written in Spanish.',
+			copy: 'Copy',
+			copied: 'Copied',
+			copyCode: 'Copy code block',
+		},
+	},
 	eu: {
 		siteDescription: 'Ikus-entzunezko lanari buruzko oharrak, baliabideak eta artikuluak.',
 		navigation: {

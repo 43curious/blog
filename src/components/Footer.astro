@@ -2,15 +2,14 @@
 import { getLocale, languageNames, type Locale, ui } from '../i18n';
 
 interface Props {
-	languagePaths: Record<Locale, string>;
+	languagePaths: Partial<Record<Locale, string>>;
 }
 
 const today = new Date();
 const { languagePaths } = Astro.props;
 const locale = getLocale(Astro.currentLocale);
 const { footer } = ui[locale];
-const languages: Locale[] = ['eu', 'es'];
-const otherLocale = locale === 'eu' ? 'es' : 'eu';
+const languages = (Object.keys(languageNames) as Locale[]).filter((language) => languagePaths[language]);
 ---
 
 <footer class="w-full shrink-0 border-t border-line pt-6 font-sans text-xs uppercase tracking-[0.1em] text-muted md:w-[200px] md:basis-[200px]" aria-label={footer.label}>
@@ -32,9 +31,11 @@ const otherLocale = locale === 'eu' ? 'es' : 'eu';
 			></span>
 		</div>
 		<noscript>
-			<a class="font-mono underline" href={languagePaths[otherLocale]} hreflang={otherLocale} lang={otherLocale}>
-				{languageNames[otherLocale]}
-			</a>
+			{languages.filter((language) => language !== locale).map((language) => (
+				<a class="block font-mono underline" href={languagePaths[language]} hreflang={language} lang={language}>
+					{languageNames[language]}
+				</a>
+			))}
 		</noscript>
 
 		<div class="flex w-full items-center justify-between">

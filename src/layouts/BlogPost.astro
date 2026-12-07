@@ -1,25 +1,26 @@
 ---
-import { type CollectionEntry, render } from 'astro:content';
-import { getPostSummary } from '../blog';
+import { render } from 'astro:content';
+import { type BlogPostProps as Props, getPostSummary } from '../blog';
 import ContentGrid from '../components/ContentGrid.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import PageHeader from '../components/PageHeader.astro';
-import { getLocale, ui } from '../i18n';
+import { getLocale, type Locale, ui } from '../i18n';
 import Layout from './Layout.astro';
 
-interface Props {
-	post: CollectionEntry<'blog'>;
-}
-
-const { post } = Astro.props;
+const { post, translations } = Astro.props;
 const locale = getLocale(Astro.currentLocale);
 const copy = ui[locale].post;
 const { pubDate, updatedDate } = post.data;
 const summary = getPostSummary(post, locale);
-const { Content, headings } = await render(post);
+const translatedBody = locale === 'es' ? undefined : translations[locale];
+const bodyLocale = translatedBody ? locale : 'es';
+const articleLanguages: Locale[] = ['es'];
+if (translations.eu) articleLanguages.push('eu');
+if (translations.en) articleLanguages.push('en');
+const { Content, headings } = await render(translatedBody ?? post);
 ---
 
-<Layout title={summary.title} description={summary.description} isArticle>
+<Layout title={summary.title} description={summary.description} articleLanguages={articleLanguages}>
 	<ContentGrid>
 		<article class="min-w-0">
 			<PageHeader {...summary}>
@@ -29,10 +30,10 @@ const { Content, headings } = await render(post);
 				</Fragment>
 			</PageHeader>
 
-			{copy.spanishBodyNotice && <p class="mb-6 text-sm text-muted">{copy.spanishBodyNotice}</p>}
+			{bodyLocale !== locale && <p class="mb-6 text-sm text-muted">{copy.spanishBodyNotice}</p>}
 			<div
 				class="prose"
-				lang="es"
+				lang={bodyLocale}
 				data-copy-label={copy.copy}
 				data-copied-label={copy.copied}
 				data-copy-code-label={copy.copyCode}
@@ -44,7 +45,7 @@ const { Content, headings } = await render(post);
 		{headings.length > 0 && (
 			<aside slot="aside" class="self-start lg:sticky lg:top-20" aria-label={copy.contents}>
 				<nav>
-					<ol lang="es">
+					<ol lang={bodyLocale}>
 						{headings.map((heading) => (
 							<li class:list={[{ 'pl-3': heading.depth > 2 }, 'mb-2 last:mb-0']}>
 								<a href={`#${heading.slug}`} class="block text-sm leading-5 text-muted transition-colors hover:text-ink">

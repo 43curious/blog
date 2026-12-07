@@ -1,5 +1,6 @@
 ---
 import AudioRouting from './AudioRouting.astro';
+import { getLocale } from '../i18n';
 import '../styles/shortcut-animations.css';
 
 interface Props {
@@ -8,30 +9,51 @@ interface Props {
 
 const { mode } = Astro.props;
 const hasTwoWindows = mode === 'layouts' || mode === 'focus';
+const copy = {
+	es: {
+		shortcut: 'Atajo',
+		workspaces: { label: 'Aplicación', calendar: 'Calendario', notes: 'Notas' },
+		layouts: { label: 'Distribución', description: 'Ctrl + Q distribuye las ventanas en mosaico y Ctrl + W las apila en acordeón.' },
+		focus: { label: 'Foco', description: 'Ctrl + J enfoca la ventana de la izquierda y Ctrl + K, la de la derecha.' },
+		audio: { label: 'Salida de audio', headphones: 'Auriculares', speakers: 'Altavoces', description: 'Ctrl + E cambia la salida a los auriculares y Ctrl + R, a los altavoces.' },
+	},
+	eu: {
+		shortcut: 'Lasterbidea',
+		workspaces: { label: 'Aplikazioa', calendar: 'Egutegia', notes: 'Oharrak' },
+		layouts: { label: 'Antolamendua', description: 'Ctrl + Q-k leihoak mosaikoan jartzen ditu eta Ctrl + W-k akordeoi moduan pilatzen ditu.' },
+		focus: { label: 'Fokua', description: 'Ctrl + J-k ezkerreko leihoari ematen dio fokua eta Ctrl + K-k eskuinekoari.' },
+		audio: { label: 'Audio-irteera', headphones: 'Entzungailuak', speakers: 'Bozgorailuak', description: 'Ctrl + E-k audioa entzungailuetara bideratzen du eta Ctrl + R-k bozgorailuetara.' },
+	},
+	en: {
+		shortcut: 'Shortcut',
+		workspaces: { label: 'Application', calendar: 'Calendar', notes: 'Notes' },
+		layouts: { label: 'Layout', description: 'Ctrl + Q tiles the windows and Ctrl + W stacks them in an accordion.' },
+		focus: { label: 'Focus', description: 'Ctrl + J focuses the window on the left and Ctrl + K focuses the one on the right.' },
+		audio: { label: 'Audio output', headphones: 'Headphones', speakers: 'Speakers', description: 'Ctrl + E switches to headphones and Ctrl + R switches to speakers.' },
+	},
+}[getLocale(Astro.currentLocale)];
+const workspaces = ['Rex', 'Helium / Zen', copy.workspaces.calendar, copy.workspaces.notes];
 const { shortcuts, targets, description, label } = {
 	workspaces: {
-		shortcuts: ['1', '2', '3'],
-		targets: ['Rex', 'Zen', 'Calendario'],
-		description: 'Ctrl + 1 → Rex · Ctrl + 2 → Zen · Ctrl + 3 → Calendario.',
-		label: 'Aplicación',
+		shortcuts: ['1', '2', '3', '4'],
+		targets: workspaces,
+		description: workspaces.map((name, index) => `Ctrl + ${index + 1} → ${name}`).join(' · '),
+		label: copy.workspaces.label,
 	},
 	layouts: {
 		shortcuts: ['Q', 'W'],
 		targets: ['Rex', 'Zen'],
-		description: 'Ctrl + Q → mosaico · Ctrl + W → acordeón.',
-		label: 'Distribución',
+		...copy.layouts,
 	},
 	focus: {
 		shortcuts: ['J', 'K'],
 		targets: ['Rex', 'Zen'],
-		description: 'Ctrl + J → foco a la izquierda · Ctrl + K → foco a la derecha.',
-		label: 'Foco',
+		...copy.focus,
 	},
 	audio: {
 		shortcuts: ['E', 'R'],
-		targets: ['EarPods', 'Altavoces del MacBook Pro'],
-		description: 'Ctrl + E → EarPods · Ctrl + R → altavoces del MacBook Pro.',
-		label: 'Salida de audio',
+		targets: [copy.audio.headphones, copy.audio.speakers],
+		...copy.audio,
 	},
 }[mode];
 ---
@@ -39,7 +61,7 @@ const { shortcuts, targets, description, label } = {
 <figure class="window-demo" data-window-management data-mode={mode} data-steps={shortcuts.length} aria-label={description}>
 	<div class="demo-stage" aria-hidden="true">
 		<div class="demo-half">
-			<span class="half-label">Combinación</span>
+			<span class="half-label">{copy.shortcut}</span>
 			<div class="key-combo">
 				<kbd class="keycap modifier-key" data-modifier>ctrl</kbd>
 				<span class="key-plus">+</span>
@@ -72,14 +94,15 @@ const { shortcuts, targets, description, label } = {
 		--shortcut-cycle: 5.4s;
 		--target-animation: shortcut-target-two;
 		--label-animation: shortcut-label-two;
+		--active-ink: light-dark(#fff, #08071d);
 		margin: 2rem 0;
 		max-width: 48rem;
 	}
 
-	.window-demo[data-steps='3'] {
-		--shortcut-cycle: 8.1s;
-		--target-animation: shortcut-target-three;
-		--label-animation: shortcut-label-three;
+	.window-demo[data-steps='4'] {
+		--shortcut-cycle: 10.8s;
+		--target-animation: shortcut-target-four;
+		--label-animation: shortcut-label-four;
 	}
 
 	.demo-stage {
@@ -142,12 +165,12 @@ const { shortcuts, targets, description, label } = {
 	/* Press Ctrl at 0.5s and the letter at 0.64s; both return by 1.34s. */
 	@keyframes shortcut-modifier-press {
 		0%, 18.518519%, 49.62963%, 100% { transform: translateY(0); background: var(--color-paper); color: var(--color-ink); border-color: var(--color-line); box-shadow: 0 4px 0 var(--color-line); }
-		22.962963%, 45.185185% { transform: translateY(4px); background: var(--color-focus); color: #fff; border-color: var(--color-focus); box-shadow: 0 0 0 var(--color-line); }
+		22.962963%, 45.185185% { transform: translateY(4px); background: var(--color-focus); color: var(--active-ink); border-color: var(--color-focus); box-shadow: 0 0 0 var(--color-line); }
 	}
 
 	@keyframes shortcut-letter-press {
 		0%, 23.703704%, 49.62963%, 100% { transform: translateY(0); background: var(--color-paper); color: var(--color-ink); border-color: var(--color-line); box-shadow: 0 4px 0 var(--color-line); }
-		28.148148%, 45.185185% { transform: translateY(4px); background: var(--color-focus); color: #fff; border-color: var(--color-focus); box-shadow: 0 0 0 var(--color-line); }
+		28.148148%, 45.185185% { transform: translateY(4px); background: var(--color-focus); color: var(--active-ink); border-color: var(--color-focus); box-shadow: 0 0 0 var(--color-line); }
 	}
 
 	.key-plus {
@@ -190,7 +213,7 @@ const { shortcuts, targets, description, label } = {
 		align-items: center;
 		justify-content: center;
 		background: var(--color-focus);
-		color: #fff;
+		color: var(--active-ink);
 		font-size: 1rem;
 		font-weight: 500;
 		opacity: var(--shortcut-active);
