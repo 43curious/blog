@@ -114,11 +114,19 @@ const languages = (Object.keys(languageNames) as Locale[]).filter((language) => 
 	const themeToggle = document.querySelector('[data-theme-toggle]');
 	const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
+	const updateThemeIndicators = (isDark: boolean) => {
+		themeToggle?.setAttribute('aria-checked', String(isDark));
+		for (const icon of document.querySelectorAll<HTMLLinkElement>('link[data-dark-icon]')) {
+			const href = isDark ? icon.dataset.darkIcon : icon.dataset.lightIcon;
+			if (href && icon.getAttribute('href') !== href) icon.href = href;
+		}
+	};
+
 	const applyTheme = (theme: string, persist = true) => {
 		const isDark = theme === 'dark';
 		document.documentElement.classList.toggle('dark', isDark);
 		document.documentElement.classList.toggle('light', !isDark);
-		themeToggle?.setAttribute('aria-checked', String(isDark));
+		updateThemeIndicators(isDark);
 		if (persist) {
 			localStorage.setItem('theme', theme);
 		}
@@ -127,7 +135,7 @@ const languages = (Object.keys(languageNames) as Locale[]).filter((language) => 
 	const initTheme = () => {
 		const isDark = document.documentElement.classList.contains('dark') ||
 			(!document.documentElement.classList.contains('light') && mediaQuery.matches);
-		themeToggle?.setAttribute('aria-checked', String(isDark));
+		updateThemeIndicators(isDark);
 	};
 
 	initTheme();

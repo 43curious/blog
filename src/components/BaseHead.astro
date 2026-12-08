@@ -21,6 +21,12 @@ const { title, description, canonicalURL, alternatePaths, image = FallbackImage 
 <!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="icon" sizes="16x16 32x32" href="/favicon.ico" data-light-icon="/favicon.ico" data-dark-icon="/favicon-dark.ico" />
+<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" data-light-icon="/favicon.svg" data-dark-icon="/favicon-dark.svg" />
+<noscript>
+	<link rel="icon" sizes="16x16 32x32" href="/favicon-dark.ico" media="(prefers-color-scheme: dark)" />
+	<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
+</noscript>
 <script is:inline>
 	(function () {
 		const storedTheme = typeof localStorage !== 'undefined' ? localStorage.getItem('theme') : null;
@@ -33,10 +39,13 @@ const { title, description, canonicalURL, alternatePaths, image = FallbackImage 
 			document.documentElement.classList.add('light');
 			document.documentElement.classList.remove('dark');
 		}
+		if (isDark) {
+			for (const icon of document.querySelectorAll('link[data-dark-icon]')) {
+				icon.href = icon.dataset.darkIcon;
+			}
+		}
 	})();
 </script>
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="icon" href="/favicon.ico" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link
 	rel="alternate"
