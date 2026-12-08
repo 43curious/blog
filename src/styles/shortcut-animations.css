@@ -64,11 +64,6 @@
 	24.814815% { opacity: 0; }
 }
 
-@keyframes shortcut-label-three {
-	0%, 83.209877%, 100% { opacity: 1; }
-	16.54321% { opacity: 0; }
-}
-
 @keyframes shortcut-label-four {
 	0%, 87.407407%, 100% { opacity: 1; }
 	12.407407% { opacity: 0; }

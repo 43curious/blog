@@ -3,17 +3,18 @@ import { getLocale } from '../i18n';
 import '../styles/shortcut-animations.css';
 
 const { label, text, caption } = {
-	es: { label: 'Teclado', text: 'Un clip', caption: '⌥ + → lleva el cursor al final de la palabra. ⌘ + → lo lleva al final de la línea. Option + Backspace borra la palabra anterior.' },
-	eu: { label: 'Teklatua', text: 'Klip bat', caption: '⌥ + → sakatuta, kurtsorea hitzaren amaierara doa. ⌘ + → sakatuta, lerroaren amaierara. Option + Backspace sakatuta, aurreko hitza ezabatzen da.' },
-	en: { label: 'Keyboard', text: 'A clip', caption: '⌥ + → moves the cursor to the end of the word. ⌘ + → moves it to the end of the line. Option + Backspace deletes the preceding word.' },
+	es: { label: 'Teclado', text: 'Corta un clip.', caption: 'Pulsa ⌥ + ← dos veces para ir al principio de la frase y ⌘ + → para ir al final. Option + Backspace borra la última palabra.' },
+	eu: { label: 'Teklatua', text: 'Klip bat moztu.', caption: '⌥ + ← bi aldiz sakatuta, kurtsorea esaldiaren hasierara doa. ⌘ + → sakatuta, amaierara. Option + Backspace sakatuta, azken hitza ezabatzen da.' },
+	en: { label: 'Keyboard', text: 'Cut a clip.', caption: 'Press ⌥ + ← twice to go to the start of the sentence, then ⌘ + → to go to the end. Option + Backspace deletes the last word.' },
 }[getLocale(Astro.currentLocale)];
 
 const shortcuts = [
-	{ modifier: '⌥', key: '→' },
+	{ modifier: '⌥', key: '←' },
+	{ modifier: '⌥', key: '←' },
 	{ modifier: '⌘', key: '→' },
 	{ modifier: '⌥', key: '⌫' },
 ];
-const wordEnd = text.indexOf(' ');
+const middleWordStart = text.indexOf(' ') + 1;
 const lastWordStart = text.lastIndexOf(' ') + 1;
 ---
 
@@ -35,7 +36,7 @@ const lastWordStart = text.lastIndexOf(' ') + 1;
 				</kbd>
 			</div>
 			<div class="editor">
-				<span class="line" style={`--word-end: ${wordEnd}ch; --line-end: ${text.length}ch; --edited-end: ${lastWordStart}ch`}>
+				<span class="line" style={`--middle-word-start: ${middleWordStart}ch; --last-word-start: ${lastWordStart}ch; --line-end: ${text.length}ch`}>
 					{text.slice(0, lastWordStart)}<span class="last-word">{text.slice(lastWordStart)}</span><span class="cursor"></span>
 				</span>
 			</div>
@@ -45,7 +46,7 @@ const lastWordStart = text.lastIndexOf(' ') + 1;
 </figure>
 
 <style>
-	.keyboard-demo { --cycle: calc(3 * var(--shortcut-step)); max-width: 48rem; margin: 2rem 0; }
+	.keyboard-demo { --cycle: calc(4 * var(--shortcut-step)); max-width: 48rem; margin: 2rem 0; }
 
 	.stage {
 		display: grid;
@@ -89,31 +90,31 @@ const lastWordStart = text.lastIndexOf(' ') + 1;
 		inset-block: -0.1em;
 		left: 0;
 		width: 2px;
-		transform: translateX(var(--word-end));
+		transform: translateX(var(--last-word-start));
 		background: var(--color-focus);
 	}
 
 	figcaption { margin-top: 0.65rem; color: var(--color-muted); font-size: 0.7rem; line-height: 1.6; }
 
 	@media (prefers-reduced-motion: no-preference) {
-		.key-symbol { animation: shortcut-label-three var(--cycle) steps(1, end) var(--phase) infinite; }
+		.key-symbol { animation: shortcut-label-four var(--cycle) steps(1, end) var(--phase) infinite; }
 		.cursor { animation: cursor-edit var(--cycle) ease infinite; }
 		.last-word { animation: backspace-word var(--cycle) steps(1, end) infinite; }
 	}
 
-	/* Move at 0.86s and 3.56s, then step back when the last word is deleted at 6.26s. */
+	/* Move back a word at 0.86s and 3.56s, go to the end at 6.26s, and delete at 8.96s. */
 	@keyframes cursor-edit {
-		0%, 10.617284%, 100% { transform: translateX(0); opacity: 1; }
-		13.82716%, 43.950617% { transform: translateX(var(--word-end)); opacity: 1; }
-		47.160494% { transform: translateX(var(--line-end)); opacity: 1; animation-timing-function: steps(1, end); }
-		77.283951%, 90% { transform: translateX(var(--edited-end)); opacity: 1; }
-		94% { transform: translateX(var(--edited-end)); opacity: 0; }
-		95% { transform: translateX(0); opacity: 0; }
-		97% { transform: translateX(0); opacity: 1; }
+		0%, 7.962963%, 100% { transform: translateX(var(--last-word-start)); opacity: 1; }
+		10.37037%, 32.962963% { transform: translateX(var(--middle-word-start)); opacity: 1; }
+		35.37037%, 57.962963% { transform: translateX(0); opacity: 1; }
+		60.37037% { transform: translateX(var(--line-end)); opacity: 1; animation-timing-function: steps(1, end); }
+		82.962963%, 90% { transform: translateX(var(--last-word-start)); opacity: 1; }
+		94%, 95% { transform: translateX(var(--last-word-start)); opacity: 0; }
+		97% { transform: translateX(var(--last-word-start)); opacity: 1; }
 	}
 
 	@keyframes backspace-word {
 		0%, 96%, 100% { opacity: 1; }
-		77.283951% { opacity: 0; }
+		82.962963% { opacity: 0; }
 	}
 </style>
