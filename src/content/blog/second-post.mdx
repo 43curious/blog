@@ -1,118 +1,27 @@
 ---
 title: 'Usar mejor los ordenadores'
-description: 'Cómo organizo mi espacio de trabajo y uso el teclado, el dictado, las ventanas, las búsquedas y los agentes en mi Mac.'
+description: 'Cómo organizo el trabajo con agentes, desde la investigación nocturna hasta la implementación de un plan.'
 translations:
   eu:
     title: 'Ordenagailuak hobeto erabiltzen'
-    description: 'Nola antolatzen dudan lanerako lekua eta nola erabiltzen ditudan teklatua, diktaketa, leihoak, bilaketak eta agenteak Macen.'
+    description: 'Agenteekin lana nola antolatzen dudan, gaueko ikerketatik plana gauzatu arte.'
   en:
     title: 'Using computers better'
-    description: 'How I set up my workspace and use the keyboard, dictation, windows, search, and agents on my Mac.'
+    description: 'How I organize work with agents, from overnight research to implementing a plan.'
 pubDate: 'Jul 15 2022'
-updatedDate: '2026-12-07'
+updatedDate: '2026-12-08'
 articleType: 'guides'
 heroImage: '../../assets/blog-placeholder-4.jpg'
 ---
 
-import WindowManagement from '../../components/WindowManagement.astro';
-import FuzzyFinding from '../../components/FuzzyFinding.astro';
-import KeyboardLayout from '../../components/KeyboardLayout.astro';
-import DeclarativeConfig from '../../components/DeclarativeConfig.astro';
-import ClipCut from '../../components/ClipCut.astro';
-import Dictation from '../../components/Dictation.astro';
 import AgentWorkflow from '../../components/AgentWorkflow.astro';
 
-El otro día pregunté en clase quién creía saber usar un ordenador correctamente. Poca gente levantó la mano, lo cual es irónico en una carrera como Comunicación Audiovisual, donde tareas tan variadas como escribir, editar vídeo o modificar una hoja de Excel están a la orden del día.
+Como le pasa a mucha gente, hoy los agentes forman parte de mi flujo de trabajo. Intento usarlos de la manera más efectiva posible. Buena parte de eso consiste en identificar qué agente es el más adecuado para cada tarea y gestionar los agentes que tengo en ejecución en cada momento.
 
-Es curioso lo mucho que usamos tanto ordenadores como móviles y lo mucho que todavía no entendemos sobre ellos. Conocer bien nuestras herramientas en distintos contextos es como tener dinero. Nos permite no tener que pensar en ellas. En un contexto tan cambiante, donde los agentes poco a poco ganan terreno, comparto algunas ideas que aplico a diario para usar un ordenador de manera más avanzada.
+Siguiendo un poco los principios de Mitchell Hashimoto, me está funcionando bien usar dos tipos de agentes. Uso un modelo caro, como Fable o Astra, para tareas de investigación y otro más barato, como Sol u Opus, para tareas de implementación.
 
-Todas estas acciones siguen la lógica del interés compuesto. Por separado son diminutas y pueden parecer insignificantes. Cuando las sumas, representan buena parte de tu jornada laboral o académica.
-
-## Entornos sin distracciones
-
-Antes de nada, empecemos por configurar el espacio físico.
-
-Tener el móvil al lado, vibrando con cada notificación o con las redes sociales abiertas, no suele ayudar a concentrarse. Por eso intento dejarlo lejos de donde esté trabajando. Si me llaman, lo tengo sincronizado con el Mac y puedo coger la llamada directamente desde el ordenador. Además, guardo todos mis códigos de autenticación de doble factor en mi gestor de contraseñas y tengo los SMS desactivados.
-
-La ergonomía y los periféricos también son importantes. Poder levantarte y cambiar de postura ayuda mucho, sobre todo en sesiones de trabajo largas. Una mesa elevable, un ratón con trackball o incluso un teclado dividido pueden hacer la sesión mucho más amena.
-
-En mi caso, uso una mesa elevable para trabajar de pie y sentado, y un solo monitor que me ayuda a concentrarme en una tarea a la vez. Para editar uso un ratón con trackball, que la verdad funciona muy bien. Mi teclado de momento es un HHKB, aunque me gustaría cambiar a un teclado dividido en algún momento.
-
-## Teclado y dictado
-
-Recomiendo mucho aprender a escribir sin mirar el teclado. Sí, es complicado al principio. Pero es una inversión con retorno rápido. En mi opinión, el teclado es, con diferencia, la manera más efectiva y eficiente de interactuar con un ordenador. Escribir sin mirar, saberse los atajos y no tener que mover las manos de sitio hace que todo sea más fluido y eficaz.
-
-Un ejemplo sencillo es editar vídeo. Cortar un clip con un atajo (`⌘ + B`) es mucho más rápido que cambiar de herramienta con el ratón. Un editor de vídeo corta cientos de clips al día.
-
-<ClipCut />
-
-Al escribir, otro ejemplo es usar `⌥` o `⌘` con las flechas para moverte entre palabras y saltar a los límites de líneas o párrafos.
-
-<KeyboardLayout />
-
-Lo último que he incorporado a mi flujo de trabajo es la transcripción con Wispr Flow. Es una herramienta cara, unos 12 € al mes, pero si escribes mucha prosa no técnica, merece muchísimo la pena. Sobre todo porque hablas mucho más rápido de lo que escribes. Incluso el dictado que viene con macOS es más que suficiente en muchos casos. La ventaja de Wispr Flow es la rapidez y la precisión, además de que puede escribir en euskera batua.
-
-<Dictation />
-
-Con la aplicación puedes grabar notas o incluso reuniones, y Wispr Flow te genera un resumen con las ideas principales. Cuando vas andando por la calle y tienes muchas cosas en la cabeza, puede ser una buena manera de «vomitarlo» todo para luego ordenarlo. Gran parte de este artículo está escrita con el dictado de macOS.
-
-## Navegación y gestión de ventanas
-
-Una vez que dominamos el teclado, es momento de dominar las ventanas. Cualquier sistema operativo de sobremesa tiene ventanas flotantes que no se organizan solas. Esto es un problema porque el 90 % de modificar cualquier archivo consiste en llegar primero al lugar donde puedes modificarlo.
-
-macOS y Windows tienen los famosos atajos `⌘ + Tab` y `Alt + Tab` para cambiar de aplicación rápidamente. Apple también tiene una función llamada Mission Control. Por rápidas que parezcan estas funciones, sigues teniendo que buscar con la vista adónde quieres ir.
-
-ThePrimeagen lo explicó muy bien en uno de sus vídeos. La idea, inspirada en el videojuego StarCraft, consiste en llegar adonde quieres pulsando una combinación de teclas. Ese es el principio de lo que conocemos como gestor de ventanas o *window manager*.
-
-Es una pieza de software que crea espacios virtuales en tu sistema operativo a los que puedes acceder con atajos de teclado. En cada espacio conviven diferentes aplicaciones y las ventanas se organizan automáticamente en mosaico para aprovechar la pantalla. Así es fácil saltar entre espacios y llegar adonde quieres.
-
-Esta es mi configuración, por ejemplo.
-
-- **Espacio 1.** Rex, para programar y trabajar con agentes.
-- **Espacio 2.** Helium o Zen, para navegar.
-- **Espacio 3.** Calendario.
-- **Espacio 4.** Notas.
-
-Uso una aplicación llamada AeroSpace. Cuando abro una aplicación con Spotlight, AeroSpace la coloca automáticamente en el espacio que le he asignado. Uso `Ctrl + 1`, `Ctrl + 2`, `Ctrl + 3` y `Ctrl + 4` para llegar a los diferentes espacios virtuales.
-
-<WindowManagement mode="workspaces" />
-
-Cuando abro más ventanas, puedo ampliarlas y apilarlas unas encima de otras, o repartirlas en mosaico.
-
-Con `Ctrl + J` o `Ctrl + K` pongo el foco en la aplicación que quiero dentro de un espacio virtual.
-
-<WindowManagement mode="layouts" />
-
-También tengo atajos del sistema. Uso `Ctrl + E` o `Ctrl + R` para cambiar la salida de audio del Mac a los auriculares o a los altavoces.
-
-<WindowManagement mode="audio" />
-
-## Fuzzy finding
-
-Una vez que llegamos a la aplicación que queremos, queda llegar al archivo que buscamos. *Fuzzy finding* es un término que engloba la búsqueda a partir de coincidencias aproximadas entre cadenas de texto. Lo usamos constantemente, aunque suele ocurrir en segundo plano.
-
-<FuzzyFinding />
-
-Voy a poner a macOS como ejemplo de cómo llegar a un sitio escribiendo. En Finder, con el atajo `⌘ + Shift + G`, se abre un diálogo en el que puedo introducir la ruta de una carpeta e ir allí directamente. En mi opinión, es más fácil que ir pasando de carpeta en carpeta.
-
-En navegadores como Google Chrome, `⌘ + Shift + A` permite buscar entre las pestañas abiertas. Lo uso constantemente.
-
-## Configuración declarativa
-
-Otra parte importante es mantener el sistema operativo limpio y con las aplicaciones que necesito, ni una más ni una menos. Para simplificar este proceso utilizo una configuración declarativa. Consiste en tener un archivo en el que listo las aplicaciones y los ajustes que quiero en el sistema. Si algo no está en ese archivo, no forma parte de mi configuración.
-
-En mi caso, tengo un Brewfile, un archivo de Homebrew en el que listo todas las aplicaciones que tengo instaladas. Si una aplicación está en ese archivo, está instalada en mi sistema. Si no está, pues no. También uso una pequeña herramienta llamada mise-en-place. Aplico la misma idea a los ajustes y preferencias de macOS.
-
-<DeclarativeConfig />
-
-## Investigador e implementador
-
-Los agentes ya forman parte de mi flujo de trabajo e intento usarlos de la manera más efectiva posible. Buena parte de eso consiste en identificar qué agente encaja mejor con cada tarea y poder gestionar los que tengo en marcha en cada momento.
-
-Siguiendo un poco los principios de Mitchell Hashimoto, me está funcionando bien usar dos tipos de agentes. Uso un modelo caro, como Fable o Astra, para investigar y otro más barato, como Sol u Opus, para implementar.
-
-Dejo a los agentes más potentes trabajando durante la noche para que preparen un informe sobre lo que han investigado y un plan de implementación detallado. Después, los agentes de implementación leen el plan y van construyendo poco a poco.
+Dejo a los agentes más potentes y pesados trabajando durante la noche para que preparen un informe sobre lo que han investigado y un plan de implementación detallado con el que trabajar después. Luego, los agentes de implementación leen ese plan y van construyendo poco a poco.
 
 <AgentWorkflow />
 
-También uso el terminal y multiplexor del equipo de Hashimoto. Si alguien quiere probar una manera más técnica de gestionar agentes, puede usar [Rex](https://www.superlogical.com/rex).
+Además de seguir la «filosofía agéntica» de Hashimoto, uso su terminal y multiplexor. Si alguien quiere probar una manera más técnica de gestionar agentes, puede usar [Rex](https://www.superlogical.com/rex).

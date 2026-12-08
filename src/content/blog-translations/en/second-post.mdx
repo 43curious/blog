@@ -1,102 +1,11 @@
-import WindowManagement from '../../../components/WindowManagement.astro';
-import FuzzyFinding from '../../../components/FuzzyFinding.astro';
-import KeyboardLayout from '../../../components/KeyboardLayout.astro';
-import DeclarativeConfig from '../../../components/DeclarativeConfig.astro';
-import ClipCut from '../../../components/ClipCut.astro';
-import Dictation from '../../../components/Dictation.astro';
 import AgentWorkflow from '../../../components/AgentWorkflow.astro';
 
-The other day I asked my class who thought they knew how to use a computer properly. Few people raised their hands, which is ironic in an Audiovisual Communication degree, where everything from writing and editing video to working on an Excel spreadsheet is part of everyday life.
+Like a lot of people, I now use agents as part of my workflow. I try to use them as effectively as possible. A big part of that is figuring out which agent is best suited to each task and managing the agents I have running at any given time.
 
-It's funny how much we use computers and phones and how much we still don't understand about them. Knowing your tools well across different contexts is like having money. It frees you from having to think about them. With things changing so quickly and agents gradually gaining ground, here are a few ideas I use every day to get more out of my computer.
+Taking some cues from Mitchell Hashimoto, I've found that using two types of agents works well for me. I use an expensive model like Fable or Astra for research and a cheaper one like Sol or Opus for implementation.
 
-All these actions follow the logic of compound interest. On their own, they're tiny and might seem insignificant. Add them up and they account for a good part of your work or study day.
-
-## Distraction-free environments
-
-First, let's set up the physical space.
-
-Having your phone next to you, buzzing with notifications or sitting there with social media open, rarely helps you concentrate. That's why I try to leave mine away from wherever I'm working. If someone calls me, my phone is synced with my Mac so I can answer directly from the computer. I also keep all my two-factor authentication codes in my password manager and have SMS verification turned off.
-
-Ergonomics and peripherals matter too. Being able to stand up and change posture helps a lot, especially during long work sessions. A standing desk, a trackball mouse, or even a split keyboard can make a session much more comfortable.
-
-I use a sit-stand desk and a single monitor, which helps me focus on one task at a time. I edit with a trackball mouse, which honestly works really well. My keyboard for now is an HHKB, though I'd like to switch to a split keyboard at some point.
-
-## Keyboard and dictation
-
-I really recommend learning to type without looking at the keyboard. Yes, it's hard at first. But it's an investment that pays off quickly. In my opinion, the keyboard is by far the most effective and efficient way to interact with a computer. Typing without looking, knowing your shortcuts, and keeping your hands in place makes everything smoother and more efficient.
-
-Video editing is a simple example. Cutting a clip with a shortcut (`⌘ + B`) is much faster than switching tools with the mouse. A video editor makes hundreds of cuts a day.
-
-<ClipCut />
-
-When writing, another example is using `⌥` or `⌘` with the arrow keys to move between words or jump to the edges of lines and paragraphs.
-
-<KeyboardLayout />
-
-The latest addition to my workflow is transcription with Wispr Flow. It's expensive, at around €12 a month, but if you write a lot of nontechnical prose, it's well worth it. Mostly because you speak much faster than you type. In many cases, even the dictation tool that comes with macOS is more than enough. Wispr Flow's advantage is its speed and accuracy, plus the fact that it can write in standard Basque, *euskara batua*.
-
-<Dictation />
-
-You can use the app to record notes or even meetings, and Wispr Flow will summarize the main points. When you're out walking and have a lot on your mind, it can be a good way to do a brain dump and sort it all out later. I wrote much of this article using macOS dictation.
-
-## Navigation and window management
-
-Once we've got the hang of the keyboard, it's time to get the hang of windows. Any desktop operating system has floating windows that don't organize themselves. That's a problem because 90% of making a change to any file is getting to the place where you can make it.
-
-macOS and Windows have the familiar `⌘ + Tab` and `Alt + Tab` shortcuts for switching apps quickly. Apple also has a feature called Mission Control. However fast these features might seem, you still have to look for where you want to go.
-
-ThePrimeagen explained it really well in one of his videos. The idea, inspired by the game StarCraft, is to get where you want by pressing a key combination. That's the principle behind what we call a window manager.
-
-It's a piece of software that creates virtual workspaces in your operating system that you can reach with keyboard shortcuts. Different apps can share a workspace, and their windows automatically tile to fill the screen. That makes it easy to jump between workspaces and get where you want.
-
-Here's my setup, for example.
-
-- **Workspace 1.** Rex, for coding and working with agents.
-- **Workspace 2.** Helium or Zen, for browsing.
-- **Workspace 3.** Calendar.
-- **Workspace 4.** Notes.
-
-I use an app called AeroSpace. When I open an app through Spotlight, AeroSpace automatically puts it in the workspace I've assigned it to. I use `Ctrl + 1`, `Ctrl + 2`, `Ctrl + 3`, and `Ctrl + 4` to jump between virtual workspaces.
-
-<WindowManagement mode="workspaces" />
-
-When I open more windows, I can enlarge and stack them on top of each other or tile them.
-
-With `Ctrl + J` or `Ctrl + K`, I bring the app I want into focus within a workspace.
-
-<WindowManagement mode="layouts" />
-
-I have system shortcuts too. I use `Ctrl + E` or `Ctrl + R` to switch my Mac's audio output to my headphones or speakers.
-
-<WindowManagement mode="audio" />
-
-## Fuzzy finding
-
-Once you've reached the app you want, the next part is getting to the file you're looking for. *Fuzzy finding* is an umbrella term for searching by approximate matches between strings of text. We use it all the time, usually in the background.
-
-<FuzzyFinding />
-
-I'll use macOS as an example of how to get somewhere by typing. In Finder, `⌘ + Shift + G` opens a dialog where I can enter a folder path and go straight there. I find that easier than clicking through folders one by one.
-
-In browsers such as Google Chrome, `⌘ + Shift + A` lets you search your open tabs. I use it all the time.
-
-## Declarative configuration
-
-Another important part is keeping my operating system clean and having exactly the apps I need. To make that easier, I use a declarative configuration. I keep a file that lists the apps and settings I want on the system. If something isn't in that file, it isn't part of my setup.
-
-In my case, I have a Brewfile, a Homebrew file that lists all the apps I have installed. If an app is listed there, it's installed on my system. If it isn't listed, it isn't installed. I also use a small tool called mise-en-place. I apply the same idea to macOS settings and preferences.
-
-<DeclarativeConfig />
-
-## Researcher and implementer
-
-Agents are already part of my workflow, and I try to use them as effectively as possible. A lot of that comes down to figuring out which agent is best suited to each task and keeping track of the ones I have running at any given moment.
-
-Taking a cue from Mitchell Hashimoto, I've found that using two types of agents works well for me. I use an expensive model such as Fable or Astra for research and a cheaper one such as Sol or Opus for implementation.
-
-I leave the more powerful agents running overnight so they can write a report on what they've researched and put together a detailed implementation plan. Then the implementation agents read the plan and build things bit by bit.
+I leave the more powerful, resource-intensive agents running overnight to write a report on what they've researched and put together a detailed implementation plan to work from later. Then the implementation agents read that plan and build things bit by bit.
 
 <AgentWorkflow />
 
-I also use the terminal and multiplexer built by Hashimoto's team. If you want to try a more technical way to manage agents, you can use [Rex](https://www.superlogical.com/rex).
+I follow Hashimoto's “agentic philosophy” and also use his terminal and multiplexer. Anyone who wants to try a more technical way to manage agents can use [Rex](https://www.superlogical.com/rex).
