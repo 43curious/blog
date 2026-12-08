@@ -7,7 +7,7 @@ const copy = {
 	en: { entries: 'entries', applications: 'apps', caption: 'Syncing installs new apps. If you also run a cleanup, apps you removed from the Brewfile are uninstalled.' },
 }[getLocale(Astro.currentLocale)];
 const applications = [
-	{ package: 'zen', name: 'Zen', letter: 'Z' },
+	{ package: 'helium-browser', name: 'Helium', letter: 'H' },
 	{ package: 'iina', name: 'IINA', letter: 'I' },
 	{ package: 'obs', name: 'OBS', letter: 'O' },
 ];
@@ -139,6 +139,7 @@ const applications = [
 	}
 	@media (max-width: 360px) {
 		.demo-half { padding-inline: 0.5rem; }
+		.configuration-entry:not(.changed-entry) { height: auto; min-height: 1.6rem; line-height: 0.85rem; white-space: normal; }
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.declarative-demo * { animation: none !important; }

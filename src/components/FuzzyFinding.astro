@@ -2,16 +2,17 @@
 import { getLocale } from '../i18n';
 
 const copy = {
-	es: { search: 'Búsqueda', project: 'proyecto', projects: 'proyectos', sites: ['Web de vídeo', 'Web del curso', 'Web personal'], resources: 'Recursos', caption: 'Al escribir wvs aparece WaveSearch. Las letras coinciden en orden, aunque estén separadas.' },
-	eu: { search: 'Bilaketa', project: 'proiektu', projects: 'proiektu', sites: ['Bideoen weba', 'Ikastaroko weba', 'Nire weba'], resources: 'Baliabideak', caption: 'wvs idatzita, WaveSearch agertzen da. Letrak ordena berean daude, elkarren ondoan egon ez arren.' },
-	en: { search: 'Search', project: 'project', projects: 'projects', sites: ['Video website', 'Course website', 'Personal website'], resources: 'Resources', caption: 'Typing wvs finds WaveSearch. The letters match in order even though they are spaced apart.' },
+	es: { search: 'Buscar en Chrome', openTabs: 'Pestañas abiertas', tab: 'pestaña', tabs: 'pestañas', caption: 'Escribe git en la búsqueda de pestañas de Chrome y selecciona GitHub.' },
+	eu: { search: 'Bilatu Chrome-n', openTabs: 'Irekitako fitxak', tab: 'fitxa', tabs: 'fitxa', caption: 'Chrome-n, idatzi git fitxen bilaketan eta hautatu GitHub fitxa.' },
+	en: { search: 'Search in Chrome', openTabs: 'Open tabs', tab: 'tab', tabs: 'tabs', caption: 'Type git in Chrome’s tab search and select the GitHub tab.' },
 }[getLocale(Astro.currentLocale)];
-const projects = ['WaveSearch', ...copy.sites, 'Workflows', 'TaldeBOT', 'Iko-Connect', 'tresna', 'Blog', 'Dotfiles', copy.resources, 'Audio'];
-const word = 'wvs';
+const selectedTab = { title: 'GitHub', domain: 'github.com' };
+const tabs = [selectedTab.title, 'Giphy', 'Google Docs', 'Google Maps', 'Google News', 'YouTube', 'Wikipedia', 'MDN Web Docs', 'Homebrew', 'Helium', 'Are.na', 'Figma'];
+const word = 'git';
 const matchClasses = ['', 'match-first', 'match-second', 'match-third'];
 
 // Prepare the fixed example at build time; the browser only animates the markup.
-const results = projects.map((name) => {
+const results = tabs.map((name) => {
 	const positions: number[] = [];
 	let start = 0;
 	for (const letter of word) {
@@ -31,14 +32,14 @@ const counts = [0, 1, 2, 3].map((length) => results.filter((result) => result.po
 			<span class="half-label">{copy.search}</span>
 			<div class="search-controls">
 				<div class="query-line">
-					<span class="query-prompt">&gt;</span>
+					<span class="search-icon"></span>
 					<span class="query-text">{word}</span><span class="query-cursor"></span>
 				</div>
 			</div>
 		</div>
 		<span class="demo-arrow">→</span>
 		<div class="demo-half">
-			<span class="half-label">{copy.projects}</span>
+			<span class="half-label">{copy.openTabs}</span>
 			<div class="results-stage">
 				<div class="result-list">
 					{results.map(({ name, positions }) => (
@@ -47,10 +48,13 @@ const counts = [0, 1, 2, 3].map((length) => results.filter((result) => result.po
 						</div>
 					))}
 					<div class="result-count">
-						{counts.map((count, index) => <span class={`count-state count-${index}`}>{count} {count === 1 ? copy.project : copy.projects}</span>)}
+						{counts.map((count, index) => <span class={`count-state count-${index}`}>{count} {count === 1 ? copy.tab : copy.tabs}</span>)}
 					</div>
 				</div>
-				<div class="opened-result">WaveSearch</div>
+				<div class="opened-result">
+					<span>{selectedTab.title}</span>
+					<span class="opened-domain">{selectedTab.domain}</span>
+				</div>
 			</div>
 		</div>
 	</div>
@@ -63,14 +67,15 @@ const counts = [0, 1, 2, 3].map((length) => results.filter((result) => result.po
 	.demo-half { display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; padding: 1.5rem; }
 	.half-label { color: var(--color-muted); font-size: 0.6rem; line-height: 1; letter-spacing: 0.12em; text-transform: uppercase; }
 	.search-controls { display: flex; height: 16rem; align-items: center; justify-content: center; }
-	.query-line { display: flex; align-items: center; min-width: 5.5rem; height: 1.5rem; font-family: var(--font-mono); font-size: 1.1rem; }
-	.query-prompt { margin-right: 0.7rem; color: var(--color-focus); }
+	.query-line { display: flex; align-items: center; min-width: 5.5rem; height: 1.8rem; padding-inline: 0.45rem; border: 1px solid var(--color-line); border-radius: 0.3rem; background: var(--color-soft); font-family: var(--font-mono); font-size: 1.1rem; }
+	.search-icon { position: relative; flex: none; width: 0.55rem; height: 0.55rem; margin-right: 0.55rem; border: 1px solid currentColor; border-radius: 50%; color: var(--color-focus); }
+	.search-icon::after { position: absolute; top: 100%; left: 80%; width: 0.25rem; height: 1px; transform: rotate(45deg); transform-origin: left; background: currentColor; content: ''; }
 	.query-text { display: inline-block; width: 0; overflow: hidden; white-space: nowrap; animation: fuzzy-query var(--fuzzy-cycle) steps(1, end) infinite; }
 	.query-cursor { width: 1px; height: 1.1rem; margin-left: 0.2rem; background: var(--color-focus); }
 	.demo-arrow { position: absolute; top: calc(50% + 1rem); left: 50%; transform: translate(-50%, -50%); padding: 0.2rem; color: var(--color-muted); font-size: 1.2rem; line-height: 1; }
 	.results-stage { position: relative; width: 100%; max-width: 13rem; height: 16rem; }
 	.result-list { position: absolute; top: 50%; width: 100%; transform: translateY(-50%); animation: fuzzy-list var(--fuzzy-cycle) linear infinite; }
-	.result { height: 1.2rem; padding: 0.1rem 0.6rem; overflow: hidden; color: var(--color-muted); font-family: var(--font-mono); font-size: 0.8rem; line-height: 1rem; white-space: nowrap; animation-duration: var(--fuzzy-cycle); animation-timing-function: linear; animation-iteration-count: infinite; }
+	.result { height: 1.2rem; padding: 0.1rem 0.6rem; overflow: hidden; color: var(--color-muted); font-family: var(--font-mono); font-size: 0.8rem; line-height: 1rem; text-overflow: ellipsis; white-space: nowrap; animation-duration: var(--fuzzy-cycle); animation-timing-function: linear; animation-iteration-count: infinite; }
 	.result[data-match-level='0'] { animation-name: fuzzy-row-first; }
 	.result[data-match-level='1'] { animation-name: fuzzy-row-second; }
 	.result[data-match-level='2'] { animation-name: fuzzy-row-third; }
@@ -85,7 +90,8 @@ const counts = [0, 1, 2, 3].map((length) => results.filter((result) => result.po
 	.count-1 { animation-name: fuzzy-count-first; }
 	.count-2 { animation-name: fuzzy-count-second; }
 	.count-3 { animation-name: fuzzy-count-third; }
-	.opened-result { position: absolute; top: 50%; display: flex; width: 100%; height: 6rem; align-items: center; justify-content: center; background: var(--color-focus); color: var(--active-ink); font-size: 1rem; font-weight: 500; opacity: 0; transform: translateY(calc(-50% + 0.4rem)); animation: fuzzy-open var(--fuzzy-cycle) linear infinite; }
+	.opened-result { position: absolute; top: 50%; display: flex; width: 100%; height: 6rem; flex-direction: column; align-items: center; justify-content: center; gap: 0.25rem; background: var(--color-focus); color: var(--active-ink); font-size: 1rem; font-weight: 500; line-height: 1.25; opacity: 0; transform: translateY(calc(-50% + 0.4rem)); animation: fuzzy-open var(--fuzzy-cycle) linear infinite; }
+	.opened-domain { font-family: var(--font-mono); font-size: 0.65rem; }
 	figcaption { margin-top: 0.65rem; color: var(--color-muted); font-size: 0.7rem; line-height: 1.6; }
 
 	/* 2.76s loop: type at 0.6 / 0.78 / 0.96s, open at 1.66s. */

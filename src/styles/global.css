@@ -137,7 +137,7 @@ html.light {
 	}
 
 	.prose h2 {
-		@apply mt-12 mb-4 max-w-4xl border-t border-line pt-8 text-3xl leading-tight tracking-normal;
+		@apply mt-12 mb-4 max-w-4xl text-3xl leading-tight tracking-normal;
 	}
 
 	.prose h3 {
