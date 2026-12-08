@@ -12,19 +12,19 @@ const copy = {
 	es: {
 		shortcut: 'Atajo',
 		workspaces: { label: 'Espacio', terminal: 'Terminal', browser: 'Navegador', calendar: 'Calendario', notes: 'Notas' },
-		layouts: { label: 'Ventanas', description: 'Ctrl + Q coloca las ventanas en mosaico. Ctrl + J enfoca la izquierda y Ctrl + K, la derecha. Ctrl + W las apila en acordeón.' },
+		layouts: { label: 'Ventanas', description: 'Ctrl + Q coloca las ventanas en mosaico. Ctrl + W las apila en acordeón.' },
 		audio: { label: 'Salida de audio', headphones: 'Auriculares', speakers: 'Altavoces', description: 'Ctrl + E cambia la salida a los auriculares y Ctrl + R, a los altavoces.' },
 	},
 	eu: {
 		shortcut: 'Lasterbidea',
 		workspaces: { label: 'Lan-eremua', terminal: 'Terminala', browser: 'Nabigatzailea', calendar: 'Egutegia', notes: 'Oharrak' },
-		layouts: { label: 'Leihoak', description: 'Ctrl + Q-k leihoak mosaikoan jartzen ditu. Ctrl + J-k ezkerrekoari ematen dio fokua eta Ctrl + K-k eskuinekoari. Ctrl + W-k akordeoi moduan pilatzen ditu.' },
+		layouts: { label: 'Leihoak', description: 'Ctrl + Q sakatuta, leihoak mosaikoan antolatzen dira. Ctrl + W sakatuta, akordeoi moduan pilatzen dira.' },
 		audio: { label: 'Audio-irteera', headphones: 'Entzungailuak', speakers: 'Bozgorailuak', description: 'Ctrl + E-k audioa entzungailuetara bideratzen du eta Ctrl + R-k bozgorailuetara.' },
 	},
 	en: {
 		shortcut: 'Shortcut',
 		workspaces: { label: 'Workspace', terminal: 'Terminal', browser: 'Browser', calendar: 'Calendar', notes: 'Notes' },
-		layouts: { label: 'Windows', description: 'Ctrl + Q tiles the windows. Ctrl + J focuses the left window and Ctrl + K focuses the right. Ctrl + W stacks them in an accordion.' },
+		layouts: { label: 'Windows', description: 'Ctrl + Q tiles the windows. Ctrl + W stacks them in an accordion.' },
 		audio: { label: 'Audio output', headphones: 'Headphones', speakers: 'Speakers', description: 'Ctrl + E switches to headphones and Ctrl + R switches to speakers.' },
 	},
 }[getLocale(Astro.currentLocale)];
@@ -38,8 +38,8 @@ const { shortcuts, targets, description, label } = {
 		label: copy.workspaces.label,
 	},
 	layouts: {
-		shortcuts: ['Q', 'J', 'K', 'W'],
-		targets: ['Rex', 'Zen'],
+		shortcuts: ['Q', 'W'],
+		targets: ['Rex', 'Helium'],
 		...copy.layouts,
 	},
 	audio: {
@@ -218,14 +218,11 @@ const { shortcuts, targets, description, label } = {
 	}
 
 	.layout-stage .application-window {
-		--focus-default: 0;
-		--focus-after-j: 1;
-		--shortcut-active: var(--focus-default);
 		inset: 0 auto 0 0;
 		width: calc(var(--tile-width) + (var(--stack-width) - var(--tile-width)) * var(--window-stacked));
-		border: 1px solid color-mix(in srgb, var(--color-line), var(--color-focus) calc(var(--shortcut-active) * 100%));
-		background: color-mix(in srgb, var(--color-soft), var(--color-focus) calc(var(--shortcut-active) * 100%));
-		color: color-mix(in srgb, var(--color-ink), var(--active-ink) calc(var(--shortcut-active) * 100%));
+		border: 1px solid var(--color-line);
+		background: var(--color-soft);
+		color: var(--color-ink);
 		opacity: 1;
 		transform: none;
 		font-size: 0.8rem;
@@ -235,28 +232,20 @@ const { shortcuts, targets, description, label } = {
 	.layout-stage .application-window:nth-child(2) {
 		--tile-start: calc(50% + 0.25rem);
 		--stack-start: 1.25rem;
-		--focus-default: 1;
-		--focus-after-j: 0;
 		left: calc(var(--tile-start) + (var(--stack-start) - var(--tile-start)) * var(--window-stacked));
+		border-color: var(--color-focus);
+		background: var(--color-focus);
+		color: var(--active-ink);
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
 		.layout-stage { animation: arrange-windows var(--shortcut-cycle) ease infinite; }
-		.layout-stage .application-window {
-			animation: focus-window var(--shortcut-cycle) ease infinite;
-		}
 	}
 
-	/* The Q and W presses change the layout at 0.86s and 8.96s. */
+	/* Q tiles at 0.86s and W restores the stack at 3.56s. */
 	@keyframes arrange-windows {
-		0%, 7.962963%, 85.37037%, 100% { --window-stacked: 1; }
-		10.37037%, 82.962963% { --window-stacked: 0; }
-	}
-
-	/* The J and K presses change the focus at 3.56s and 6.26s. */
-	@keyframes focus-window {
-		0%, 32.962963%, 60.37037%, 100% { --shortcut-active: var(--focus-default); }
-		35.37037%, 57.962963% { --shortcut-active: var(--focus-after-j); }
+		0%, 15.925926%, 70.740741%, 100% { --window-stacked: 1; }
+		20.740741%, 65.925926% { --window-stacked: 0; }
 	}
 
 	figcaption {
