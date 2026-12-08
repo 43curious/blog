@@ -1,6 +1,61 @@
+import KeyboardLayout from '../../../components/KeyboardLayout.astro';
+import Dictation from '../../../components/Dictation.astro';
+import WindowManagement from '../../../components/WindowManagement.astro';
+import FuzzyFinding from '../../../components/FuzzyFinding.astro';
+import DeclarativeConfig from '../../../components/DeclarativeConfig.astro';
 import AgentWorkflow from '../../../components/AgentWorkflow.astro';
 
-Like a lot of people, I now use agents as part of my workflow. I try to use them as effectively as possible. A big part of that is figuring out which agent is best suited to each task and managing the agents I have running at any given time.
+I often end up being tech support for a lot of people. Sometimes I get the feeling that many people don't know how to use a computer more effectively. So here are a few tips that have helped me over the years learn to use a tool I rely on every day for all sorts of things.
+
+## Remove distractions
+
+The constant barrage of notifications and the algorithms make it hard to concentrate. Sign out of social media on your computer and put your phone somewhere out of reach. Keep the ringer on in case there's an emergency. And if you use SMS for two-factor codes, use a password manager with a built-in authenticator.
+
+## Understand your tools
+
+Knowing the software and peripherals you use every day is like having money. You don't have to think about them. Here are a few more ideas.
+
+Learn to type without looking at the keyboard and to use keyboard shortcuts. You'll work faster and more effectively, with less mental effort. Once you've learned to jump between words, sentences, and paragraphs, it's hard to go back.
+
+<KeyboardLayout />
+
+Try to stick to the default settings. The more shortcuts you change, the harder it will be to adapt to setups other than your own.
+
+Don't switch tools just because a new one has come out. The switch has to make a meaningful difference. A recent example for me has been transcription. Tools like macOS dictation and Wispr Flow have helped me write much faster and more effectively.
+
+<Dictation />
+
+## Don't search with your eyes
+
+Ninety percent of editing a piece of text is first finding where you need to make the change. A window manager and fuzzy finding make that much faster.
+
+A window manager is a small program that maximizes and arranges your system's windows and divides them into workspaces. This lets you get to your apps predictably, keep windows from overlapping, and set rules for particular workspaces.
+
+I use AeroSpace on macOS. I have four main workspaces, one each for the terminal, browser, calendar, and notes. Each app opens in its designated workspace, and I can get there by pressing `Ctrl + 1`, `Ctrl + 2`, `Ctrl + 3`, or `Ctrl + 4`. Within each workspace, I can stack the windows or arrange them in tiles.
+
+<WindowManagement mode="workspaces" />
+
+Fuzzy finding helps us locate files or get to specific places within an app.
+
+<FuzzyFinding />
+
+Google Chrome is a good example. With `⌘ + Shift + A`, we can search our open tabs by name and jump straight to the one we want.
+
+## Declarative configuration and package management
+
+It's easy to lose track of what's installed and how your computer is set up. A package manager and a declarative configuration help keep the system tidy.
+
+A package manager is a program that lets you install, update, and uninstall apps from one place. If you also use a file to specify which apps you want installed, you can manage all your software from that one place.
+
+I use Homebrew on macOS. I have a file called a Brewfile where I specify all the apps I want on my system. If an app is on that list, it's installed. If it isn't on the list, it isn't installed. WinGet is the alternative on Windows.
+
+<DeclarativeConfig />
+
+A declarative configuration lets me apply the same principle to system settings. I use mise-en-place with a small script that applies the settings I've defined in a file. These include the Dock animations, light or dark mode, and reduced motion. By the way, I always keep animations turned off.
+
+## Using agents
+
+Agents are part of my workflow, and I try to use them as effectively as possible. A big part of that is figuring out which agent is best suited to each task and managing the agents I have running at any given time.
 
 Taking some cues from Mitchell Hashimoto, I've found that using two types of agents works well for me. I use an expensive model like Fable or Astra for research and a cheaper one like Sol or Opus for implementation.
 

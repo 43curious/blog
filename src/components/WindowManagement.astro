@@ -11,24 +11,25 @@ const { mode } = Astro.props;
 const copy = {
 	es: {
 		shortcut: 'Atajo',
-		workspaces: { label: 'Aplicación', calendar: 'Calendario', notes: 'Notas' },
+		workspaces: { label: 'Espacio', terminal: 'Terminal', browser: 'Navegador', calendar: 'Calendario', notes: 'Notas' },
 		layouts: { label: 'Ventanas', description: 'Ctrl + Q coloca las ventanas en mosaico. Ctrl + J enfoca la izquierda y Ctrl + K, la derecha. Ctrl + W las apila en acordeón.' },
 		audio: { label: 'Salida de audio', headphones: 'Auriculares', speakers: 'Altavoces', description: 'Ctrl + E cambia la salida a los auriculares y Ctrl + R, a los altavoces.' },
 	},
 	eu: {
 		shortcut: 'Lasterbidea',
-		workspaces: { label: 'Aplikazioa', calendar: 'Egutegia', notes: 'Oharrak' },
+		workspaces: { label: 'Lan-eremua', terminal: 'Terminala', browser: 'Nabigatzailea', calendar: 'Egutegia', notes: 'Oharrak' },
 		layouts: { label: 'Leihoak', description: 'Ctrl + Q-k leihoak mosaikoan jartzen ditu. Ctrl + J-k ezkerrekoari ematen dio fokua eta Ctrl + K-k eskuinekoari. Ctrl + W-k akordeoi moduan pilatzen ditu.' },
 		audio: { label: 'Audio-irteera', headphones: 'Entzungailuak', speakers: 'Bozgorailuak', description: 'Ctrl + E-k audioa entzungailuetara bideratzen du eta Ctrl + R-k bozgorailuetara.' },
 	},
 	en: {
 		shortcut: 'Shortcut',
-		workspaces: { label: 'Application', calendar: 'Calendar', notes: 'Notes' },
+		workspaces: { label: 'Workspace', terminal: 'Terminal', browser: 'Browser', calendar: 'Calendar', notes: 'Notes' },
 		layouts: { label: 'Windows', description: 'Ctrl + Q tiles the windows. Ctrl + J focuses the left window and Ctrl + K focuses the right. Ctrl + W stacks them in an accordion.' },
 		audio: { label: 'Audio output', headphones: 'Headphones', speakers: 'Speakers', description: 'Ctrl + E switches to headphones and Ctrl + R switches to speakers.' },
 	},
 }[getLocale(Astro.currentLocale)];
-const workspaces = ['Rex', 'Helium / Zen', copy.workspaces.calendar, copy.workspaces.notes];
+const { terminal, browser, calendar, notes } = copy.workspaces;
+const workspaces = [terminal, browser, calendar, notes];
 const { shortcuts, targets, description, label } = {
 	workspaces: {
 		shortcuts: ['1', '2', '3', '4'],

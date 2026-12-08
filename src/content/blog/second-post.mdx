@@ -1,22 +1,77 @@
 ---
 title: 'Usar mejor los ordenadores'
-description: 'Cómo organizo el trabajo con agentes, desde la investigación nocturna hasta la implementación de un plan.'
+description: 'Consejos para concentrarte, conocer tus herramientas, moverte por el ordenador y organizar el trabajo con agentes.'
 translations:
   eu:
     title: 'Ordenagailuak hobeto erabiltzen'
-    description: 'Agenteekin lana nola antolatzen dudan, gaueko ikerketatik plana gauzatu arte.'
+    description: 'Kontzentratzeko, zure tresnak ezagutzeko, ordenagailuan nabigatzeko eta agenteekin lana antolatzeko aholkuak.'
   en:
     title: 'Using computers better'
-    description: 'How I organize work with agents, from overnight research to implementing a plan.'
+    description: 'Tips for staying focused, knowing your tools, getting around your computer, and organizing work with agents.'
 pubDate: 'Jul 15 2022'
 updatedDate: '2026-12-08'
 articleType: 'guides'
 heroImage: '../../assets/blog-placeholder-4.jpg'
 ---
 
+import KeyboardLayout from '../../components/KeyboardLayout.astro';
+import Dictation from '../../components/Dictation.astro';
+import WindowManagement from '../../components/WindowManagement.astro';
+import FuzzyFinding from '../../components/FuzzyFinding.astro';
+import DeclarativeConfig from '../../components/DeclarativeConfig.astro';
 import AgentWorkflow from '../../components/AgentWorkflow.astro';
 
-Como le pasa a mucha gente, hoy los agentes forman parte de mi flujo de trabajo. Intento usarlos de la manera más efectiva posible. Buena parte de eso consiste en identificar qué agente es el más adecuado para cada tarea y gestionar los agentes que tengo en ejecución en cada momento.
+Suelo ser el soporte técnico de mucha gente. A veces tengo la sensación de que muchas personas no entienden cómo usar un ordenador de forma más efectiva. Así que aquí van unos cuantos consejos que me han ayudado con los años a aprender a usar esta herramienta tan transversal que uso a diario.
+
+## Quita las distracciones
+
+El bombardeo constante de notificaciones y los algoritmos no ayudan a concentrarse. Cierra sesión en las redes sociales del ordenador y deja el móvil lejos. Deja activado el sonido de las llamadas por si hay una emergencia. Y si usas SMS para los códigos de doble factor, utiliza un gestor de contraseñas con un autenticador integrado.
+
+## Entiende tus herramientas
+
+Conocer los programas y periféricos que usas a diario es como tener dinero. Te permite no tener que pensar en ellos. Aquí van unas cuantas ideas más.
+
+Aprende a escribir sin mirar el teclado y a usar sus atajos. Vas más rápido, eres más efectivo y gastas menos energía mental. Una vez que aprendes a saltar entre palabras, frases y párrafos, es difícil volver atrás.
+
+<KeyboardLayout />
+
+Intenta mantener las configuraciones predeterminadas. Cuantos más atajos cambies, más difícil te resultará adaptarte a entornos que no sean el tuyo.
+
+No cambies de herramienta solo porque haya salido una nueva. El cambio tiene que aportar una mejora importante. Un ejemplo reciente en mi caso ha sido la transcripción. Herramientas como el dictado de macOS o Wispr Flow me han permitido escribir mucho más rápido y con más eficacia.
+
+<Dictation />
+
+## No busques con los ojos
+
+El 90 % de editar un texto es encontrar primero el lugar donde hay que hacer el cambio. El gestor de ventanas y la búsqueda difusa agilizan mucho ese proceso.
+
+Un gestor de ventanas es un programa pequeño que maximiza las ventanas del sistema, las ordena y las distribuye en espacios. Así podemos llegar a las aplicaciones de manera predecible, evitar que se solapen las ventanas y crear reglas para espacios determinados.
+
+Yo uso AeroSpace en macOS. Tengo cuatro espacios principales, uno para la terminal, otro para el navegador, otro para el calendario y otro para las notas. Cada aplicación se abre en su espacio y puedo llegar a él con `Ctrl + 1`, `Ctrl + 2`, `Ctrl + 3` o `Ctrl + 4`. En cada espacio, puedo apilar las ventanas o repartirlas en mosaico.
+
+<WindowManagement mode="workspaces" />
+
+La búsqueda difusa nos ayuda a encontrar archivos o lugares determinados dentro de la aplicación.
+
+<FuzzyFinding />
+
+Un ejemplo claro es Google Chrome. Con `⌘ + Shift + A` podemos buscar por nombre entre las pestañas abiertas e ir directamente a la que queremos.
+
+## Configuración declarativa y administrador de paquetes
+
+Es muy fácil perder de vista qué tenemos instalado y cómo tenemos configurado el equipo. Un administrador de paquetes y la configuración declarativa nos ayudan a mantener limpio el sistema.
+
+Un administrador de paquetes es un programa que nos permite instalar, actualizar y desinstalar aplicaciones de manera centralizada. Si, además, usamos un archivo como referencia para indicar qué aplicaciones queremos tener instaladas, podemos gestionar todo el software desde un único lugar.
+
+Yo uso Homebrew en macOS. Tengo un archivo llamado Brewfile en el que especifico todas las aplicaciones que quiero tener instaladas en mi sistema. Si una aplicación está en esa lista, está instalada. Si no está, pues no. WinGet es la alternativa en Windows.
+
+<DeclarativeConfig />
+
+La configuración declarativa permite aplicar este mismo principio a los ajustes del sistema. Para ello, utilizo mise-en-place junto con un pequeño script que aplica lo que he definido en un archivo. Ahí incluyo las animaciones del Dock, el modo oscuro o claro y la reducción de movimiento, entre otros ajustes. Por cierto, siempre tengo las animaciones desactivadas.
+
+## Usando agentes
+
+Los agentes son parte de mi flujo de trabajo e intento usarlos de la manera más efectiva posible. Buena parte de eso consiste en identificar qué agente es el más adecuado para cada tarea y gestionar los que tengo en ejecución en cada momento.
 
 Siguiendo un poco los principios de Mitchell Hashimoto, me está funcionando bien usar dos tipos de agentes. Uso un modelo caro, como Fable o Astra, para tareas de investigación y otro más barato, como Sol u Opus, para tareas de implementación.
 

@@ -1,8 +1,63 @@
+import KeyboardLayout from '../../../components/KeyboardLayout.astro';
+import Dictation from '../../../components/Dictation.astro';
+import WindowManagement from '../../../components/WindowManagement.astro';
+import FuzzyFinding from '../../../components/FuzzyFinding.astro';
+import DeclarativeConfig from '../../../components/DeclarativeConfig.astro';
 import AgentWorkflow from '../../../components/AgentWorkflow.astro';
 
-Jende askoren kasuan bezala, gaur egun agenteak nire lan-fluxuaren parte dira. Ahalik eta eraginkorren erabiltzen saiatzen naiz. Horren zati handi bat da zeregin bakoitzerako zein agente den egokiena jakitea eta une bakoitzean martxan ditudanak kudeatu ahal izatea.
+Jende askok nigana jotzen du laguntza teknikoa behar duenean. Batzuetan iruditzen zait jende askok ez dakiela ordenagailua modu eraginkorragoan erabiltzen. Egunero darabilt askotariko zereginetarako. Hona hemen tresna hau hobeto erabiltzen ikasteko urteotan lagungarri izan zaizkidan aholku batzuk.
 
-Mitchell Hashimotoren printzipioei neurri batean jarraituz, bi agente mota erabiltzea ondo funtzionatzen ari zait. Ikerketa-lanetarako eredu garesti bat erabiltzen dut, Fable edo Astra kasu, eta inplementazio-lanetarako eredu merkeago bat, Sol edo Opus kasu.
+## Kendu distrakzioak
+
+Jakinarazpenen etengabeko bonbardaketak eta algoritmoek ez dute kontzentratzen laguntzen. Itxi sare sozialetako saioak ordenagailuan eta utzi mugikorra urrun. Utzi deien soinua aktibatuta, larrialdiren bat izanez gero. Eta bi faktoreko autentifikazio-kodeak SMS bidez jasotzen badituzu, erabili autentifikatzaile integratua duen pasahitz-kudeatzaile bat.
+
+## Ulertu zure tresnak
+
+Egunero erabiltzen dituzun programak eta periferikoak ezagutzea dirua edukitzea bezalakoa da. Haiei buruz pentsatu beharrik gabe jarduteko aukera ematen dizu. Hona hemen beste ideia batzuk.
+
+Ikasi teklatuari begiratu gabe idazten eta teklatuko lasterbideak erabiltzen. Azkarrago eta eraginkorrago arituko zara, eta buruari lan gutxiago emango diozu. Hitzen, esaldien eta paragrafoen artean jauzi egiten ikasi ondoren, zaila da lehengo modura itzultzea.
+
+<KeyboardLayout />
+
+Saiatu ezarpen lehenetsiak mantentzen. Zenbat eta lasterbide gehiago aldatu, orduan eta zailagoa izango zaizu zeureaz bestelako inguruneetara egokitzea.
+
+Ez aldatu tresnaz beste bat atera berri delako bakarrik. Aldaketak hobekuntza nabarmena ekarri behar du. Nire kasuan, azkenaldiko adibide bat transkripzioa izan da. macOSeko diktaketak eta Wispr Flowk, esaterako, askoz azkarrago eta eraginkorrago idazten lagundu didate.
+
+<Dictation />
+
+## Ez bilatu begiz
+
+Testu bat editatzeko lanaren % 90 aldaketa egin beharreko lekua aurkitzea da. Leiho-kudeatzaileak eta bilaketa lausoak asko azkartzen dute prozesua.
+
+Leiho-kudeatzailea sistemako leihoak maximizatu, antolatu eta lan-eremutan banatzen dituen programa txiki bat da. Horrela, beti jakin dezakegu nora jo aplikazio bakoitza aurkitzeko, leihoak gainjarri gabe antola ditzakegu eta eremu jakinetarako arauak sor ditzakegu.
+
+macOSen AeroSpace erabiltzen dut. Lau eremu nagusi ditut, terminalerako, nabigatzailerako, egutegirako eta oharretarako bana. Aplikazio bakoitza dagokion eremuan irekitzen da, eta `Ctrl + 1`, `Ctrl + 2`, `Ctrl + 3` edo `Ctrl + 4` sakatuta iristen naiz hara. Eremu bakoitzean, leihoak bata bestearen gainean pila ditzaket, edo mosaikoan antolatu.
+
+<WindowManagement mode="workspaces" />
+
+Bilaketa lausoak, berriz, aplikazioaren barruan fitxategiak edo leku jakinak aurkitzen laguntzen digu.
+
+<FuzzyFinding />
+
+Google Chrome adibide argia da. `⌘ + Shift + A` lasterbidearekin, irekita ditugun fitxak izenaren arabera bilatu eta nahi dugunera zuzenean joan gaitezke.
+
+## Konfigurazio deklaratiboa eta pakete-kudeatzailea
+
+Erraza da ordenagailuan zer dugun instalatuta eta nola konfiguratuta daukagun ahaztea. Pakete-kudeatzaileak eta konfigurazio deklaratiboak sistema txukun mantentzen laguntzen digute.
+
+Pakete-kudeatzailea aplikazioak toki bakarretik instalatu, eguneratu eta desinstalatzeko aukera ematen duen programa da. Gainera, instalatuta eduki nahi ditugun aplikazioak zehazteko fitxategi bat erabiltzen badugu, software guztia toki bakarretik kudea dezakegu.
+
+macOSen Homebrew erabiltzen dut. Brewfile izeneko fitxategi bat daukat, eta han zehazten dut sisteman zer aplikazio eduki nahi ditudan instalatuta. Aplikazio bat zerrendan badago, instalatuta dago. Bertan agertzen ez bada, ez dago instalatuta. Windowsen, WinGet da alternatiba.
+
+<DeclarativeConfig />
+
+Konfigurazio deklaratiboak printzipio bera sistemako ezarpenei aplikatzeko aukera ematen du. Horretarako, mise-en-place erabiltzen dut, fitxategi batean zehaztutako ezarpenak aplikatzen dituen script txiki batekin batera. Hor jasotzen ditut, besteak beste, Dockeko animazioak, modu iluna edo argia eta mugimendua murrizteko aukera. Bide batez, animazioak beti desgaituta dauzkat.
+
+## Agenteak erabiltzea
+
+Agenteak nire lan-fluxuaren parte dira, eta ahalik eta eraginkorren erabiltzen saiatzen naiz. Horren zati handi bat da zeregin bakoitzerako zein agente den egokiena jakitea eta une bakoitzean martxan ditudanak kudeatu ahal izatea.
+
+Mitchell Hashimotoren printzipioei neurri batean jarraituz, ondo moldatzen ari naiz bi agente mota erabiltzen. Ikerketa-lanetarako eredu garesti bat erabiltzen dut, Fable edo Astra kasu, eta inplementazio-lanetarako eredu merkeago bat, Sol edo Opus kasu.
 
 Agente indartsuenak eta baliabide gehien eskatzen dituztenak gauez uzten ditut lanean, ikertu dutenari buruzko txosten bat eta gero lanerako oinarri izango den inplementazio-plan zehatz bat presta ditzaten. Ondoren, inplementazio-agenteek plana irakurri eta pixkanaka gauzatzen dute.
 
