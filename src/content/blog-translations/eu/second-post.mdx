@@ -5,33 +5,33 @@ import FuzzyFinding from '../../../components/FuzzyFinding.astro';
 import DeclarativeConfig from '../../../components/DeclarativeConfig.astro';
 import AgentWorkflow from '../../../components/AgentWorkflow.astro';
 
-Jende askok nigana jotzen du laguntza teknikoa behar duenean. Batzuetan iruditzen zait jende askok ez dakiela ordenagailua modu eraginkorragoan erabiltzen. Egunero darabilt askotariko zereginetarako. Hona hemen tresna hau hobeto erabiltzen ikasteko urteotan lagungarri izan zaizkidan aholku batzuk.
+Jende askok nigana jotzen du laguntza teknikoa behar duenean. Batzuetan iruditzen zait ez dakitela ordenagailua modu eraginkorragoan erabiltzen. Hona hemen tresna hau hobeto erabiltzen ikasteko urteotan lagungarri izan zaizkidan aholku batzuk.
 
-## Kendu distrakzioak
+## Distrakzioak kendu
 
-Jakinarazpenen etengabeko bonbardaketak eta algoritmoek ez dute kontzentratzen laguntzen. Itxi sare sozialetako saioak ordenagailuan eta utzi mugikorra urrun. Utzi deien soinua aktibatuta, larrialdiren bat izanez gero. Eta bi faktoreko autentifikazio-kodeak SMS bidez jasotzen badituzu, erabili autentifikatzaile integratua duen pasahitz-kudeatzaile bat.
+Notifikazioen etengabeko bonbardaketak eta algoritmoek ez dute kontzentratzen laguntzen. Itxi sare sozialetako saioak ordenagailuan eta utzi mugikorra urrun. Utzi deien soinua aktibatuta, larrialdiren bat izanez gero. Eta bi faktoreko autentifikazio-kodeak ([2FA](https://en.wikipedia.org/wiki/Multi-factor_authentication)) SMS bidez jasotzen badituzu, erabili autentifikatzaile integratua duen [pasahitz-kudeatzaile bat](https://bitwarden.com/help/integrated-authenticator/).
 
 ## Ulertu zure tresnak
 
-Egunero erabiltzen dituzun programak eta periferikoak ezagutzea dirua edukitzea bezalakoa da. Haiei buruz pentsatu beharrik gabe jarduteko aukera ematen dizu. Hona hemen beste ideia batzuk.
+Egunero erabiltzen dituzun programak eta periferikoak ezagutzea dirua izatea bezalakoa da. Haiei buruz pentsatu beharrik gabe jarduteko aukera ematen dizu. Hona hemen beste [ideia batzuk](https://youtu.be/ZH3iKbEiks0?si=IyR8wYpMtdYwghLM&t=145).
 
-Ikasi teklatuari begiratu gabe idazten eta teklatuko lasterbideak erabiltzen. Azkarrago eta eraginkorrago arituko zara, eta buruari lan gutxiago emango diozu. Hitzen, esaldien eta paragrafoen artean jauzi egiten ikasi ondoren, zaila da lehengo modura itzultzea.
+Ikasi teklatuari begiratu gabe idazten eta teklatuko lasterbideak erabiltzen. Hitzen, esaldien eta paragrafoen artean salto egiten ikasi ondoren, zaila da lehengo modura itzultzea.
 
 <KeyboardLayout />
 
-Saiatu ezarpen lehenetsiak mantentzen. Zenbat eta lasterbide gehiago aldatu, orduan eta zailagoa izango zaizu zeureaz bestelako inguruneetara egokitzea.
+Saiatu hasierako sistema ezarpenak mantentzen. Zenbat eta lasterbide gehiago aldatu, orduan eta zailagoa izango zaizu zeureaz bestelako inguruneetara egokitzea.
 
-Ez aldatu tresnaz beste bat atera berri delako bakarrik. Aldaketak hobekuntza nabarmena ekarri behar du. Nire kasuan, azkenaldiko adibide bat transkripzioa izan da. macOSeko diktaketak eta Wispr Flowk, esaterako, askoz azkarrago eta eraginkorrago idazten lagundu didate.
+Ez aldatu tresnaz berriak bakarrik direlako. Aldaketak hobekuntza nabarmena ekarri behar du. Nire kasuan, azkenaldiko adibide bat transkripzioa izan da. [macOSeko diktaketak](https://support.apple.com/es-es/guide/mac-help/mh40584/mac) eta [WisprFlowk](https://wisprflow.ai/), esaterako, askoz azkarrago eta eraginkorrago idazten lagundu didate.
 
 <Dictation />
 
 ## Ez bilatu begiz
 
-Testu bat editatzeko lanaren % 90 aldaketa egin beharreko lekua aurkitzea da. Leiho-kudeatzaileak eta bilaketa lausoak asko azkartzen dute prozesua.
+Edizioaren %90a aldaketa egin behar duzun lekua aurkitzea da. Horretarako, [Lauza-leiho kudeatzaileek](https://en.wikipedia.org/wiki/Tiling_window_manager) eta [bilaketa lausoak](https://en.wikipedia.org/wiki/Approximate_string_matching) asko azkartzen dute prozesu hau.
 
-Leiho-kudeatzailea sistemako leihoak maximizatu, antolatu eta lan-eremutan banatzen dituen programa txiki bat da. Horrela, beti jakin dezakegu nora jo aplikazio bakoitza aurkitzeko, leihoak gainjarri gabe antola ditzakegu eta eremu jakinetarako arauak sor ditzakegu.
+Leiho-kudeatzailea sistemako leihoak maximizatu, antolatu eta lan-eremutan banatzen dituen programa txiki bat da. Horrela, beti jakin dezakegu nora jo aplikazio bakoitza aurkitzeko, leihoak gainjarri gabe antola ditzakegu eta espazio jakinetarako arauak sor ditzakegu.
 
-macOSen AeroSpace erabiltzen dut. Lau eremu nagusi ditut, terminalerako, nabigatzailerako, egutegirako eta oharretarako bana. Aplikazio bakoitza dagokion eremuan irekitzen da, eta `Ctrl + 1`, `Ctrl + 2`, `Ctrl + 3` edo `Ctrl + 4` sakatuta iristen naiz hara.
+macOSen, [AeroSpace](https://github.com/nikitabobko/AeroSpace) erabiltzen dut. Lau espazio nagusi ditut, terminalerako, nabigatzailerako, egutegirako eta oharretarako bana. Aplikazio bakoitza dagokion eremuan irekitzen da, eta `Ctrl + 1`, `Ctrl + 2`, `Ctrl + 3` edo `Ctrl + 4` sakatuta iristen naiz hara. Lan-eremu bakoitza independentea da. Nahi duzun edozein aplikazio ireki dezakezu edozein lan-eremutan.
 
 <WindowManagement mode="workspaces" />
 
@@ -47,23 +47,24 @@ Google Chrome adibide argia da. `⌘ + Shift + A` lasterbidearekin, irekita ditu
 
 ## Konfigurazio deklaratiboa eta pakete-kudeatzailea
 
-Erraza da ordenagailuan zer dugun instalatuta eta nola konfiguratuta daukagun ahaztea. Pakete-kudeatzaileak eta konfigurazio deklaratiboak sistema txukun mantentzen laguntzen digute.
+Oso erraza da ordenagailuan zer instalatuta dugun eta nola konfiguratuta daukagun ahaztea. Horregatik, pakete-kudeatzaileak eta konfigurazio deklaratiboak bikainak dira sistema txukun mantentzeko.
 
-Pakete-kudeatzailea aplikazioak toki bakarretik instalatu, eguneratu eta desinstalatzeko aukera ematen duen programa da. Gainera, instalatuta eduki nahi ditugun aplikazioak zehazteko fitxategi bat erabiltzen badugu, software guztia toki bakarretik kudea dezakegu.
+Pakete-kudeatzailea aplikazioak leku bakarretik instalatu, eguneratu eta desinstalatzeko tresna da. Gainera, nahi ditugun aplikazioak fitxategi bakar batean zerrendatzen baditugu, software guztia puntu bakar batetik kontrola dezakegu.
 
-macOSen Homebrew erabiltzen dut. Brewfile izeneko fitxategi bat daukat, eta han zehazten dut sisteman zer aplikazio eduki nahi ditudan instalatuta. Aplikazio bat zerrendan badago, instalatuta dago. Bertan agertzen ez bada, ez dago instalatuta. Windowsen, WinGet da alternatiba.
+Nik macOSen [Homebrew](https://brew.sh/) erabiltzen dut. [Brewfile](https://docs.brew.sh/Brew-Bundle-and-Brewfile) izeneko fitxategi bat daukat, eta bertan zehazten dut zer aplikazio eduki nahi ditudan sisteman. Programa bat zerrendan badago, instalatuta dago; ez badago, ez. Windowsen, berriz, [Winget](https://learn.microsoft.com/es-es/windows/package-manager/winget/) da aukerarik onena.
+
 
 <DeclarativeConfig />
 
-Konfigurazio deklaratiboak printzipio bera sistemako ezarpenei aplikatzeko aukera ematen du. Horretarako, mise-en-place erabiltzen dut, fitxategi batean zehaztutako ezarpenak aplikatzen dituen script txiki batekin batera. Hor jasotzen ditut, besteak beste, Dockeko animazioak, modu iluna edo argia eta mugimendua murrizteko aukera. Bide batez, animazioak beti desgaituta dauzkat.
+Konfigurazio deklaratiboak printzipio bera sistemako ezarpenei aplikatzeko aukera ematen du. Horretarako, [mise-en-place](https://mise.jdx.dev/) erabiltzen dut, fitxategi batean zehaztutako ezarpenak aplikatzen dituen script txiki batekin batera. Hor jasotzen ditut, besteak beste, Dockeko animazioak, modu iluna edo argia eta mugimendua murrizteko aukera. Bide batez, animazioak beti desgaituta dauzkat.
 
 ## Agenteak erabiltzea
 
-Agenteak nire lan-fluxuaren parte dira, eta ahalik eta eraginkorren erabiltzen saiatzen naiz. Horren zati handi bat da zeregin bakoitzerako zein agente den egokiena jakitea eta une bakoitzean martxan ditudanak kudeatu ahal izatea.
+Agenteak nire eguneroko lan-fluxuaren parte dira, eta ahalik eta probetxu handiena ateratzen saiatzen naiz. Horretarako, gakoa da zeregin bakoitzerako zein agente komeni den jakitea eta une oro martxan ditudanak ondo kudeatzea.
 
-Mitchell Hashimotoren printzipioei neurri batean jarraituz, ondo moldatzen ari naiz bi agente mota erabiltzen. Ikerketa-lanetarako eredu garesti bat erabiltzen dut, Fable edo Astra kasu, eta inplementazio-lanetarako eredu merkeago bat, Sol edo Opus kasu.
+[Mitchell Hashimotoren printzipioei](https://youtu.be/rF50NzSIpik?si=PRcjNvNZFGkeOHl5&t=467) neurri batean jarraituz, oso ondo moldatzen ari naiz bi agente mota uztartzen. Ikerketa-lanetarako eredu garesti eta ahaltsu bat erabiltzen dut —Fable edo Astra, esaterako—, eta inplementaziorako, berriz, eredu merkeago bat —Sol edo Opus kasu—.
 
-Agente indartsuenak eta baliabide gehien eskatzen dituztenak gauez uzten ditut lanean, ikertu dutenari buruzko txosten bat eta gero lanerako oinarri izango den inplementazio-plan zehatz bat presta ditzaten. Ondoren, inplementazio-agenteek plana irakurri eta pixkanaka gauzatzen dute.
+Agente indartsuenak eta baliabide gehien kontsumitzen dituztenak gauez uzten ditut lanean, ikerketa-txosten bat eta ondorengo lanerako oinarri izango den inplementazio-plan zehatz bat presta ditzaten. Gero, inplementazio-agenteek plan hori irakurri eta urratsez urrats gauzatzen dute.
 
 <AgentWorkflow />
 
