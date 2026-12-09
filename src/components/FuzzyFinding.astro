@@ -70,7 +70,7 @@ const counts = [0, 1, 2, 3].map((length) => results.filter((result) => result.po
 </figure>
 
 <style>
-	.fuzzy-demo { --fuzzy-cycle: 2.76s; --active-ink: light-dark(#fff, #08071d); margin: 2rem 0; max-width: 48rem; }
+	.fuzzy-demo { --fuzzy-cycle: 4s; --active-ink: light-dark(#fff, #08071d); margin: 2rem 0; max-width: 48rem; }
 	.demo-stage { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 22rem; }
 	.demo-half { display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; padding: 1.5rem; }
 	.half-label { color: var(--color-muted); font-size: 0.6rem; line-height: 1; letter-spacing: 0.12em; text-transform: uppercase; }
@@ -111,65 +111,65 @@ const counts = [0, 1, 2, 3].map((length) => results.filter((result) => result.po
 		.query-line { animation: tab-search-field var(--fuzzy-cycle) ease infinite; }
 	}
 
-	/* All three keys are up by 0.57s, just before typing starts. */
+	/* All three keys are up by 0.57s. The tab list starts fading in at 0.72s. */
 	@keyframes tab-search-press {
-		0%, 4%, 18.115942%, 100% { transform: translateY(0); background: var(--color-paper); color: var(--color-ink); border-color: var(--color-line); box-shadow: 0 4px 0 var(--color-line); }
-		6.521739%, 15.57971% { transform: translateY(4px); background: var(--color-focus); color: var(--active-ink); border-color: var(--color-focus); box-shadow: 0 0 0 var(--color-line); }
+		0%, 2.75%, 12.5%, 100% { transform: translateY(0); background: var(--color-paper); color: var(--color-ink); border-color: var(--color-line); box-shadow: 0 4px 0 var(--color-line); }
+		4.5%, 10.75% { transform: translateY(4px); background: var(--color-focus); color: var(--active-ink); border-color: var(--color-focus); box-shadow: 0 0 0 var(--color-line); }
 	}
 	@keyframes tab-search-field {
-		0%, 9.42029% { opacity: 0; }
-		12.318841%, 100% { opacity: 1; }
+		0%, 6.5% { opacity: 0; }
+		8.5%, 100% { opacity: 1; }
 	}
 
-	/* 2.76s loop: open tab search at 0.26s, type at 0.6 / 0.78 / 0.96s, select at 1.66s. */
+	/* 4s loop: type at 1.24 / 1.56 / 1.88s, then switch to the tab at 2.8s. */
 	@keyframes fuzzy-query {
 		0% { width: 0; }
-		21.73913% { width: 1ch; }
-		28.26087% { width: 2ch; }
-		34.782609%, 100% { width: 3ch; }
+		31% { width: 1ch; }
+		39% { width: 2ch; }
+		47%, 100% { width: 3ch; }
 	}
 	@keyframes fuzzy-list {
-		0%, 9.42029%, 65.942029%, 100% { opacity: 0; }
-		16.666667%, 60.144928% { opacity: 1; }
+		0%, 18%, 76%, 100% { opacity: 0; }
+		23%, 70% { opacity: 1; }
 	}
 	@keyframes fuzzy-open {
-		0%, 60.144928% { opacity: 0; transform: translateY(calc(-50% + 0.4rem)); }
-		65.942029%, 100% { opacity: 1; transform: translateY(-50%); }
+		0%, 70% { opacity: 0; transform: translateY(calc(-50% + 0.4rem)); }
+		76%, 100% { opacity: 1; transform: translateY(-50%); }
 	}
 	@keyframes fuzzy-row-first {
-		0%, 27.536232%, 100% { height: 0; padding-block: 0; opacity: 0; }
-		5.797101%, 21.73913% { height: 1.2rem; padding-block: 0.1rem; opacity: 1; }
+		0%, 31% { height: 1.2rem; padding-block: 0.1rem; opacity: 1; }
+		36%, 100% { height: 0; padding-block: 0; opacity: 0; }
 	}
 	@keyframes fuzzy-row-second {
-		0%, 34.057971%, 100% { height: 0; padding-block: 0; opacity: 0; }
-		5.797101%, 28.26087% { height: 1.2rem; padding-block: 0.1rem; opacity: 1; }
+		0%, 39% { height: 1.2rem; padding-block: 0.1rem; opacity: 1; }
+		44%, 100% { height: 0; padding-block: 0; opacity: 0; }
 	}
 	@keyframes fuzzy-row-third {
-		0%, 40.57971%, 100% { height: 0; padding-block: 0; opacity: 0; }
-		5.797101%, 34.782609% { height: 1.2rem; padding-block: 0.1rem; opacity: 1; }
+		0%, 47% { height: 1.2rem; padding-block: 0.1rem; opacity: 1; }
+		52%, 100% { height: 0; padding-block: 0; opacity: 0; }
 	}
 	@keyframes fuzzy-selection {
-		0%, 34.782609% { background: transparent; color: var(--color-muted); }
-		40.57971%, 100% { background: var(--color-focus); color: var(--active-ink); }
+		0%, 47% { background: transparent; color: var(--color-muted); }
+		52%, 100% { background: var(--color-focus); color: var(--active-ink); }
 	}
 	@keyframes fuzzy-match-first {
-		0%, 21.73913% { color: var(--color-muted); font-weight: 400; }
-		27.536232%, 34.782609% { color: var(--color-focus); font-weight: 700; text-decoration-color: transparent; }
-		40.57971%, 100% { color: var(--active-ink); font-weight: 700; text-decoration-color: var(--active-ink); }
+		0%, 31% { color: var(--color-muted); font-weight: 400; }
+		36%, 47% { color: var(--color-focus); font-weight: 700; text-decoration-color: transparent; }
+		52%, 100% { color: var(--active-ink); font-weight: 700; text-decoration-color: var(--active-ink); }
 	}
 	@keyframes fuzzy-match-second {
-		0%, 28.26087% { color: var(--color-muted); font-weight: 400; }
-		34.057971%, 34.782609% { color: var(--color-focus); font-weight: 700; text-decoration-color: transparent; }
-		40.57971%, 100% { color: var(--active-ink); font-weight: 700; text-decoration-color: var(--active-ink); }
+		0%, 39% { color: var(--color-muted); font-weight: 400; }
+		44%, 47% { color: var(--color-focus); font-weight: 700; text-decoration-color: transparent; }
+		52%, 100% { color: var(--active-ink); font-weight: 700; text-decoration-color: var(--active-ink); }
 	}
 	@keyframes fuzzy-match-third {
-		0%, 34.782609% { color: var(--color-muted); font-weight: 400; text-decoration-color: transparent; }
-		40.57971%, 100% { color: var(--active-ink); font-weight: 700; text-decoration-color: var(--active-ink); }
+		0%, 47% { color: var(--color-muted); font-weight: 400; }
+		52%, 100% { color: var(--active-ink); font-weight: 700; text-decoration-color: var(--active-ink); }
 	}
-	@keyframes fuzzy-count-all { 0% { opacity: 1; } 21.73913%, 100% { opacity: 0; } }
-	@keyframes fuzzy-count-first { 0%, 28.26087%, 100% { opacity: 0; } 21.73913% { opacity: 1; } }
-	@keyframes fuzzy-count-second { 0%, 34.782609%, 100% { opacity: 0; } 28.26087% { opacity: 1; } }
-	@keyframes fuzzy-count-third { 0% { opacity: 0; } 34.782609%, 100% { opacity: 1; } }
+	@keyframes fuzzy-count-all { 0% { opacity: 1; } 31%, 100% { opacity: 0; } }
+	@keyframes fuzzy-count-first { 0%, 39%, 100% { opacity: 0; } 31% { opacity: 1; } }
+	@keyframes fuzzy-count-second { 0%, 47%, 100% { opacity: 0; } 39% { opacity: 1; } }
+	@keyframes fuzzy-count-third { 0% { opacity: 0; } 47%, 100% { opacity: 1; } }
 
 	@media (max-width: 480px) {
 		.demo-stage { min-height: 21rem; }
