@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Lqu+Z2hr6IOhAemS3NKlKEIJ1Q2rrKpWUDDft7xAvLE='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<title>Zek</title>
+<style>body{font:17px -apple-system,system-ui,sans-serif;display:grid;place-items:center;min-height:90vh;color:#333}a{color:#1a7f37}</style>
+<p>Returning to Zek… <a id="open" href="#">Open Zek</a></p>
+<script>(() => {
+  // Forward only the authorization result to the Zek app. The code is useless
+  // without the private key that never leaves the user's iPhone.
+  const incoming = new URLSearchParams(location.search);
+  const out = new URLSearchParams();
+  for (const name of ["code", "state", "error"]) {
+    const value = incoming.get(name);
+    if (value !== null) out.set(name, value);
+  }
+  history.replaceState(null, "", location.pathname);
+  const target = "org.zek.ios://enablebanking?" + out.toString();
+  document.getElementById("open").href = target;
+  location.replace(target);
+})();</script>
+</html>

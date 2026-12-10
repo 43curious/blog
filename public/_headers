@@ -1,3 +1,7 @@
 # Astro adds a content hash to generated asset filenames.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+/zek/callback*
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
